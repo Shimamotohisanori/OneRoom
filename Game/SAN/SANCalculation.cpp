@@ -4,6 +4,7 @@
 #include "GameScene/Pause.h"
 #include "Key/KeyGetDirection/KeyGetDirector.h"
 #include "Source/Actor/Player/Player.h"
+#include "GameScene/Tutorial.h"
 #include <cstdio>
 
 namespace
@@ -94,6 +95,18 @@ void SANCalculation::Update()
 {
 	if (m_pause == nullptr) {
 		m_pause = FindGO<Pause>("Pause");
+		return;
+	}
+
+	/** チュートリアル中はSAN値の計算を止める */
+	if (m_tutorial == nullptr) {
+		m_tutorial = FindGO<Tutorial>("Tutorial");
+	}
+
+	/** チュートリアル中はSAN値の計算を止める */
+	if (m_tutorial != nullptr && m_tutorial->IsShowing())
+	{
+		/** チュートリアル中はSAN値の計算を止める */
 		return;
 	}
 
@@ -190,6 +203,8 @@ void SANCalculation::UpdateByLight(float deltaTime)
 
 void SANCalculation::OnNoiseHeard()
 {
+	/** チュートリアル中はSAN値の計算を止める */
+	if (m_tutorial != nullptr && m_tutorial->IsShowing()) { return; }
 	/** 音が鳴った回数分だけ減る */
 	m_sanValue -= NOISE_DAMAGE;
 	ClampSAN();

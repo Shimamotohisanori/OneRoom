@@ -150,6 +150,16 @@ float PlayerController::DecideTargetSpeed() const
 
 void PlayerController::UpdateActionInput()
 {
+	/** ロック中は全てのアクション入力を無効にする */
+	if (m_isActionLocked)
+	{
+		m_isInteractTriggered = false;
+		m_isLightToggleTriggered = false;
+		m_isCancelTriggered = false;
+		m_isPauseTriggered = false;
+		return;
+	}
+
 	/** ボタンの割り当てはここだけで管理する */
 	m_isInteractTriggered = g_pad[0]->IsTrigger(enButtonA);
 	m_isLightToggleTriggered = g_pad[0]->IsTrigger(enButtonY);

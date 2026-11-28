@@ -236,6 +236,7 @@
     <ClCompile Include="GameScene\LoadingScene.cpp" />
     <ClCompile Include="GameScene\Pause.cpp" />
     <ClCompile Include="GameScene\Title.cpp" />
+    <ClCompile Include="GameScene\Tutorial.cpp" />
     <ClCompile Include="IntroductionUI\IntroductionUI.cpp" />
     <ClCompile Include="Key\Key.cpp" />
     <ClCompile Include="Key\KeyGetDirection\KeyGetDirector.cpp" />
@@ -289,6 +290,7 @@
     <ClInclude Include="GameScene\LoadingScene.h" />
     <ClInclude Include="GameScene\Pause.h" />
     <ClInclude Include="GameScene\Title.h" />
+    <ClInclude Include="GameScene\Tutorial.h" />
     <ClInclude Include="IntroductionUI\IntroductionUI.h" />
     <ClInclude Include="Key\Key.h" />
     <ClInclude Include="Key\KeyGetDirection\KeyGetDirector.h" />

@@ -9,6 +9,7 @@
 class Pause;
 class KeyGetDirector;
 class Player;
+class Tutorial;
 class SANCalculation : public IGameObject
 {
 public:
@@ -111,4 +112,7 @@ private:
 
 	/** 鍵取得時の演出の参照 */
 	KeyGetDirector* m_keyGetDirector = nullptr;
+
+	/** チュートリアルの参照 */
+	Tutorial* m_tutorial = nullptr;
 };

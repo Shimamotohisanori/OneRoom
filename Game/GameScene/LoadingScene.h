@@ -8,6 +8,7 @@ class Game;
 class Player;
 class MainStage;
 class GameCamera;
+class Tutorial;
 class LoadingScene : public IGameObject
 {
 public:
@@ -45,6 +46,9 @@ private:
 
 	/** ゲーム */
 	Game* m_game = nullptr;
+
+	/** チュートリアル */
+	Tutorial* m_tutorial = nullptr;
 
 	/** スピナーの点の数 */
 	static const int SPINNER_DOT_NUM = 12;

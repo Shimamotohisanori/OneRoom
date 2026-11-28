@@ -21,6 +21,7 @@
 #include "Source/Actor/Stage/GoalLight/GoalLight.h"
 #include "Fade.h"
 #include "Key/KeyGetDirection/KeyGetDirector.h"
+#include "Tutorial.h"
 namespace
 {
 	/** ローディング画面のファイルパス */
@@ -151,6 +152,7 @@ namespace
 	{
 		enLoadStep_MainStage,
 		enLoadStep_Player,
+		enLoadStep_Tutorial,
 		enLoadStep_GameCamera,
 		enLoadStep_KeyGetDirector,
 		enLoadStep_SkyCube,
@@ -227,6 +229,10 @@ void LoadingScene::LoadGame()
 
 	case enLoadStep_Player:
 		m_player = NewGO<Player>(0, "Player");
+		break;
+
+	case enLoadStep_Tutorial:
+		m_tutorial = NewGO<Tutorial>(1, "Tutorial");
 		break;
 
 	case enLoadStep_GameCamera:
@@ -423,6 +429,7 @@ void LoadingScene::LoadGame()
 	{
 		/** フェードインを開始する(黒い画面から元の画面に変化) */
 		FindGO<Fade>("Fade")->StartFadeIn(1.0f);
+		FindGO<Tutorial>("Tutorial")->Show();
 		DeleteGO(this);
 		return;
 	}
