@@ -21,6 +21,7 @@
 #include "Source/Actor/Stage/LightObject/LightObject.h"
 #include "Source/Actor/Stage/GoalLight/GoalLight.h"
 #include "SAN/SANRedEffect.h"
+#include "GameScene/Tutorial.h"
 
 void GameObjectCleaner::DeleteAllGameObjects()
 {
@@ -63,6 +64,9 @@ void GameObjectCleaner::DeleteAllGameObjects()
 
 	/** SAN赤エフェクトを削除 */
 	DeleteGO(FindGO<SANRedEffect>("SANRedEffect"));
+
+	/** チュートリアルを削除 */
+	DeleteGO(FindGO<Tutorial>("Tutorial"));
 }
 
 bool GameObjectCleaner::DeleteGameObjectsStep(int step)

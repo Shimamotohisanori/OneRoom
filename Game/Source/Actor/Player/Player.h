@@ -71,6 +71,9 @@ public:
 	/** 現在の移動状態を取得 */
 	EnMoveState GetMoveState() const { return m_controller.GetMoveState(); }
 
+	/** アクション入力のロック(チュートリアル用) */
+	void SetActionLocked(bool locked) { m_controller.SetActionLocked(locked); }
+
 private:
 	/** プレイヤーモデル */
 	PlayerModel m_model;

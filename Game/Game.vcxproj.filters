@@ -248,6 +248,9 @@
     <ClCompile Include="Key\KeyItem\KeyItem.cpp">
       <Filter>Key\KeyItem</Filter>
     </ClCompile>
+    <ClCompile Include="GameScene\Tutorial.cpp">
+      <Filter>GameScene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -385,6 +388,9 @@
     </ClInclude>
     <ClInclude Include="Key\KeyItem\KeyItem.h">
       <Filter>Key\KeyItem</Filter>
+    </ClInclude>
+    <ClInclude Include="GameScene\Tutorial.h">
+      <Filter>GameScene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

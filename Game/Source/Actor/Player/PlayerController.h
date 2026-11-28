@@ -62,6 +62,9 @@ public:
 	/** 入力の有効化の状態を取得 */
 	bool GetIsInputEnabled() const { return m_isInputEnabled; }
 
+	/** アクション入力(A/B/Y/ポーズ)を全て無効にする。チュートリアル用 */
+	void SetActionLocked(bool locked) { m_isActionLocked = locked; }
+
 
 private:
 	/** 入力を読み取るだけの処理 */
@@ -122,6 +125,9 @@ private:
 
 	/** 入力を受け付けるかどうか */
 	bool m_isInputEnabled = true;
+
+	/** アクション入力(A/B/Y/ポーズ)を無効にするかどうか */
+	bool m_isActionLocked = false;
 
 	/** 状態と速度 */
 	EnMoveState m_moveState = EnMoveState::enMoveState_Idle;
