@@ -49,6 +49,9 @@ public:
 	/** 指定位置の、全ライトの明るさの合計を返す(SAN値計算用) */
 	static float CalculateBrightnessAt(const Vector3& position);
 
+	/** 全ライトを強制的に消灯する(ゲームオーバー演出用)。終わったら false に戻すこと */
+	static void SetAllLightsOff(bool isOff) { s_isAllLightsOff = isOff; }
+
 private:
 	/** 点滅の状態 */
 	enum EnFlickerState
@@ -119,12 +122,6 @@ private:
 	/** スポットライト */
 	SpotLight		m_spotLight;
 
-	/** ライトが有効かどうか */
-	bool			m_hasLight = false;
-
-	/** Start() 済みか */
-	bool			m_isStarted = false;
-
 	/** 点滅の状態 */
 	EnFlickerState	m_flickerState = enFlickerState_Stable;
 
@@ -137,13 +134,22 @@ private:
 	/** チカチカの回数 */
 	int				m_burstCount = 0;
 
-	/** チカチカするかどうか */
-	bool			m_burstOn = true;
-
 	/** チカチカの回数の最大値 */
 	int				m_burstMax = 5;
 
 	/** 安定して点いている時間(秒)の範囲 */
 	float			m_stableMin = 1.5f;
 	float			m_stableMax = 6.0f;
+
+	/** 全ライトを強制的に消灯する(ゲームオーバー演出用)。終わったら false に戻すこと */
+	static bool		s_isAllLightsOff;
+
+	/** ライトが有効かどうか */
+	bool			m_hasLight = false;
+
+	/** Start() 済みか */
+	bool			m_isStarted = false;
+
+	/** チカチカするかどうか */
+	bool			m_burstOn = true;
 };

@@ -47,7 +47,14 @@ namespace
 		"GoalSE",
 		"RingtoneSE",
 		"WalkSE",
-		"GetKeySE"
+		"GetKeySE",
+		"BehindSE",
+		"ScareSE",
+		"MakeKeySE",
+		"WhiteNoiseSE",
+		"LightFlashingSE_Dark",
+		"LightFlashingSE_LitleDark",
+		"LightOutSE"
 	};
 }
 

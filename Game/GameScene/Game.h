@@ -18,6 +18,7 @@ class KeyPad;
 class Paper;
 class Phone;
 class PhonePaper;
+class GameOverDirector;
 class Game : public IGameObject
 {
 public:
@@ -81,6 +82,9 @@ private:
 
 	/** 電話の紙 */
 	PhonePaper* m_phonePaper = nullptr;
+
+	/** ゲームオーバー演出 */
+	GameOverDirector* m_gameOverDirector = nullptr;
 
 	/** ゲームが開始できる状態か */
 	bool m_isReady = false;

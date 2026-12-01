@@ -37,6 +37,13 @@ enum SoundSE
 	enRingtoneSE,
 	enWalkSE,
 	enGetKeySE,
+	enBehindSE,
+	enScareSE,
+	enMakeKeySE,
+	enWhiteNoiseSE,
+	enLightFlashingSE_Dark,
+	enLightFlashingSE_LitleDark,
+	enLightOutSE,
 	enSENum
 };
 

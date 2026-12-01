@@ -22,16 +22,16 @@ namespace
 	constexpr float NOISE_DAMAGE = 15.0f;
 
 	/** この明るさ以上で回復 */
-	constexpr float LIGHT_BRIGHT_THRESHOLD = 0.2f;
+	constexpr float LIGHT_BRIGHT_THRESHOLD = 0.002f;
 
 	/** この明るさ以下で「暗い」と判定(間は変化なし) */
-	constexpr float LIGHT_DARK_THRESHOLD = 0.05f;
+	constexpr float LIGHT_DARK_THRESHOLD = 0.001f;
 
 	/** 1秒あたりの回復量 */
 	constexpr float LIGHT_RECOVER_PER_SEC = 3.0f;
 
 	/** 暗いときの1秒あたりの減少量 */
-	constexpr float DARK_DAMAGE_PER_SEC = 2.0f;
+	constexpr float DARK_DAMAGE_PER_SEC = 1.5f;
 
 	/** 暗い状態がこの秒数続いてから減り始める */
 	constexpr float DARK_GRACE_TIME = 3.0f;
@@ -56,6 +56,10 @@ namespace
 
 	/** 1回で減る量 */
 	constexpr float RUN_DAMAGE_AMOUNT = 1.0f;
+
+	/** 明るさを調べる位置を、目の高さからどれだけ下げるか。
+ *  床に当たった光の広がりで判定するため(目の高さだと光源に近すぎて、円錐の真下しか反応しない) */
+	constexpr float BRIGHTNESS_SAMPLE_DROP = 150.0f;
 
 	/** SAN値の文字色 */
 	const Vector4 COLOR_GREEN = Vector4(0.2f, 1.0f, 0.2f, 1.0f);
@@ -158,7 +162,9 @@ void SANCalculation::CalculateSAN()
 
 void SANCalculation::UpdateByLight(float deltaTime)
 {
-	/** プレイヤーの目の位置での明るさを調べる */
+	/** プレイヤーの体の位置(目から少し下)での明るさを調べる */
+	Vector3 samplePosition = g_camera3D->GetPosition();
+	samplePosition.y -= BRIGHTNESS_SAMPLE_DROP;
 	const float rawBrightness = LightObject::CalculateBrightnessAt(g_camera3D->GetPosition());
 
 	/** 明るさをなめらかにする(最初の1回は現在値で初期化) */

@@ -18,6 +18,7 @@
 #include "Source/Actor/Stage/Door/GoalDoor/GoalDoor.h"
 #include "Source/Actor/Stage/LightObject/LightObject.h"
 #include "SAN/SANRedEffect.h"
+#include "SAN/SANWhiteNoise.h"
 #include "Source/Actor/Stage/GoalLight/GoalLight.h"
 #include "Fade.h"
 #include "Key/KeyGetDirection/KeyGetDirector.h"
@@ -160,6 +161,7 @@ namespace
 		enLoadStep_Plate,
 		enLoadStep_Key,
 		enLoadStep_SANCalculation,
+		enLoadStep_SANWhiteNoise,
 		enLoadStep_Paper,
 		enLoadStep_PhonePaper,
 		enLoadStep_KeyPad,
@@ -286,6 +288,13 @@ void LoadingScene::LoadGame()
 	{
 		/** SAN計算クラスの生成 */
 		NewGO<SANCalculation>(0, "SANCalculation");
+		break;
+	}
+
+	case enLoadStep_SANWhiteNoise:
+	{
+		/** SAN値が減ったときのホワイトノイズの生成 */
+		NewGO<SANWhiteNoise>(0, "SANWhiteNoise");
 		break;
 	}
 

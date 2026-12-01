@@ -95,3 +95,15 @@ void Player::SetIsHoldingDanBall(bool isHolding)
 
 	m_flashlight.SetOn(m_isLightOn);
 }
+
+void Player::ResetToStartPosition()
+{
+	m_controller.SetPosition(PLAYER_START_POSITION);
+	m_model.SetPosition(PLAYER_START_POSITION);
+}
+
+void Player::SetLightOn(bool isOn)
+{
+	m_isLightOn = isOn;
+	m_flashlight.SetOn(m_isLightOn);
+}

@@ -251,6 +251,12 @@
     <ClCompile Include="GameScene\Tutorial.cpp">
       <Filter>GameScene</Filter>
     </ClCompile>
+    <ClCompile Include="GameScene\GameOverDirector.cpp">
+      <Filter>GameScene</Filter>
+    </ClCompile>
+    <ClCompile Include="SAN\SANWhiteNoise.cpp">
+      <Filter>SAN</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -391,6 +397,12 @@
     </ClInclude>
     <ClInclude Include="GameScene\Tutorial.h">
       <Filter>GameScene</Filter>
+    </ClInclude>
+    <ClInclude Include="GameScene\GameOverDirector.h">
+      <Filter>GameScene</Filter>
+    </ClInclude>
+    <ClInclude Include="SAN\SANWhiteNoise.h">
+      <Filter>SAN</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
