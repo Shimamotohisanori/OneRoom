@@ -80,6 +80,9 @@ private:
 	/** ゲーム開始時のSE */
 	SoundSource* m_startSE = nullptr;
 
+	/** ゲーム開始時のSE2個目 */
+	SoundSource* m_startSE2 = nullptr;
+
 	/** 決定時のSE */
 	SoundSource* m_decisionSE = nullptr;
 

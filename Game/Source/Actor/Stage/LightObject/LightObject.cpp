@@ -62,7 +62,7 @@ namespace
 	/** SAN値用の明るさ計算:見た目の光の広がりに対する、判定範囲の角度の倍率。
 	 *  1.0で描画のスポットライトの円錐と同じ。大きくするほど、円錐の外側も「明るい」扱いになる
 	 *  (大きすぎると、光が当たっていない場所でも減らなくなる) */
-	constexpr float SAN_BRIGHTNESS_ANGLE_SCALE = 1.2f;
+	constexpr float SAN_BRIGHTNESS_ANGLE_SCALE = 1.5f;
 
 	/** SAN値用の明るさ計算:判定範囲の縁での明るさの割合。
 	 *  0.0で縁に向かって滑らかに0まで暗くなる(描画の見た目と同じ)。大きくするほど縁まで明るい扱い */
@@ -70,6 +70,11 @@ namespace
 
 	/** 円周率 */
 	constexpr float PI_VALUE = 3.14159265f;
+
+	/** SAN値判定用の減衰の累乗。見た目(SPOT_*_POW)とは別にして、
+ *  光が当たっている範囲全体で回復するようにする(1.0で線形) */
+	constexpr float SAN_RANGE_POW = 1.0f;
+	constexpr float SAN_ANGLE_POW = 1.0f;
 
 	/** 乱数エンジンを返す */
 	std::mt19937& GetRandomEngine()
@@ -81,6 +86,9 @@ namespace
 
 /** 生成されている全ライト */
 std::vector<LightObject*> LightObject::s_lights;
+
+/** 全ライトを強制的に消灯する(ゲームオーバー演出用)。終わったら false に戻すこと */
+bool LightObject::s_isAllLightsOff = false;
 
 LightObject::LightObject()
 {
@@ -207,7 +215,7 @@ void LightObject::UpdateEmissive()
 {
 	/** 発光色 = ライトの色 × 明るさ倍率(カーブ補正) × 発光の強さ
 	 *  点滅の消灯時(明るさ倍率が小さい)は、カーブでほぼ真っ暗になるので、モデルも点滅して見える */
-	const float intensity = powf(m_intensity, EMISSIVE_INTENSITY_POW);
+	const float intensity = s_isAllLightsOff ? 0.0f : powf(m_intensity, EMISSIVE_INTENSITY_POW);
 	m_emissiveData.emissiveColor = m_color;
 	m_emissiveData.emissiveColor *= intensity * EMISSIVE_POWER;
 	m_emissiveData.maskThreshold = EMISSIVE_MASK_THRESHOLD;
@@ -283,7 +291,7 @@ void LightObject::ApplyLight()
 	}
 	/** 明るさ倍率を色にかける */
 	Vector3 color = m_color;
-	color *= m_intensity;
+	color *= s_isAllLightsOff ? 0.0f : m_intensity;
 
 	/** スポットライトのパラメータを反映 */
 	m_spotLight.SetPosition(m_position);
@@ -299,8 +307,8 @@ void LightObject::ApplyLight()
 
 float LightObject::GetBrightnessAt(const Vector3& position) const
 {
-	/** 光を出さない/まだ初期化されていないライトは0 */
-	if (!m_hasLight) {
+	/** ライトが有効でない場合は明るさ0 */
+	if (!m_hasLight || s_isAllLightsOff) {
 		return 0.0f;
 	}
 
@@ -321,8 +329,8 @@ float LightObject::GetBrightnessAt(const Vector3& position) const
 		return baseBrightness;
 	}
 
-	/** 距離による減衰 */
-	const float rangeAffect = powf(1.0f - dist / m_range, SPOT_RANGE_POW);
+	/** 距離による減衰。距離が遠いほど暗くなる。判定範囲の縁での明るさの割合を考慮する */
+	const float rangeAffect = powf(1.0f - dist / m_range, SAN_RANGE_POW);
 
 	/** 角度による減衰。判定は描画の円錐より広めにとる */
 	toPos.Normalize();
@@ -341,8 +349,8 @@ float LightObject::GetBrightnessAt(const Vector3& position) const
 		return 0.0f;
 	}
 
-	/** 角度による減衰。判定範囲の縁での明るさの割合を考慮する */
-	const float angleAffect = powf(1.0f - (1.0f - SAN_BRIGHTNESS_EDGE_RATIO) * (angle / spotRad), SPOT_ANGLE_POW);
+	/** 角度による減衰。角度が大きいほど暗くなる。判定範囲の縁での明るさの割合を考慮する */
+	const float angleAffect = powf(1.0f - (1.0f - SAN_BRIGHTNESS_EDGE_RATIO) * (angle / spotRad), SAN_ANGLE_POW);
 
 	/** 距離減衰と角度減衰を掛けて、明るさ倍率を算出 */
 	return baseBrightness * rangeAffect * angleAffect;

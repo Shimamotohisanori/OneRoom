@@ -6,7 +6,8 @@
 #include "IntroductionUI/IntroductionUI.h"
 #include "SAN/SANCalculation.h"
 #include "Key/Key.h"
-#include "GameScene/GameClear.h"
+#include "GameClear.h"
+#include "GameOverDirector.h"
 #include "Source/Actor/Player/Player.h"
 #include "SoundManager/SoundManager.h"
 #include "Pause.h"
@@ -125,19 +126,38 @@ bool Game::Death()
 		/** SAN値が0より大きい場合、ゲームオーバー処理を行わない */
 		if (m_sanCalculation->GetSANValue() > SAN_VALUE_ZERO) { return false; }
 
-		/** プレイヤーの操作を無効化 */
-		m_player->SetInputEnabled(false);
+		/** キーパッドや紙などを開いている間は、閉じるまで待つ */
+		if (m_keyPad->GetIsKeypadOpen() || m_paper->GetIsViewing() ||
+			m_phone->GetIsPhoneOpen() || m_phonePaper->GetIsViewing())
+		{
+			return false;
+		}
 
-		/** 画面をブラックアウト */
-		FindGO<Fade>("Fade")->StartFadeOut(Vector3(0.0f, 0.0f, 0.0f),3.0f);
-		
+		/** 移動・視点に加えて、A/B/Y/ポーズも全て禁止する */
+		m_player->SetInputEnabled(false);
+		m_player->SetActionLocked(true);
+
+		/** ゲーム中BGMを止める(演出の音を目立たせる) */
+		if (m_gameBGM != nullptr)
+		{
+			DeleteGO(m_gameBGM);
+			m_gameBGM = nullptr;
+		}
+
+		/** ゲームオーバー演出を始める */
+		m_gameOverDirector = NewGO<GameOverDirector>(0, "GameOverDirector");
+
 		/** 死んだ */
 		m_isDying = true;
 	}
 
-	/** 完全に暗くなったら、ゲームオーバー画面へ */
-	if (FindGO<Fade>("Fade")->IsFullyCovered())
+	/** 演出が終わったら、ゲームオーバー画面へ(画面は真っ暗のまま) */
+	if (m_gameOverDirector->IsFinished())
 	{
+		/**  ゲームオーバー演出は明示的に消す */
+		DeleteGO(m_gameOverDirector);
+		m_gameOverDirector = nullptr;
+
 		NewGO<GameOver>(0, "GameOver");
 		DeleteGO(this);
 	}

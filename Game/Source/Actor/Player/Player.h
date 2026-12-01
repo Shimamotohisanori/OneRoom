@@ -73,6 +73,12 @@ public:
 
 	/** アクション入力のロック(チュートリアル用) */
 	void SetActionLocked(bool locked) { m_controller.SetActionLocked(locked); }
+	
+	/** ゲームオーバー演出用: 初期位置へ戻す */
+	void ResetToStartPosition();
+
+	/** ゲームオーバー演出用: 懐中電灯のON/OFFを直接設定する */
+	void SetLightOn(bool isOn);
 
 private:
 	/** プレイヤーモデル */

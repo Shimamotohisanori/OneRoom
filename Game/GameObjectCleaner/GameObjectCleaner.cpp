@@ -22,6 +22,8 @@
 #include "Source/Actor/Stage/GoalLight/GoalLight.h"
 #include "SAN/SANRedEffect.h"
 #include "GameScene/Tutorial.h"
+#include "Key/KeyGetDirection/KeyGetDirector.h"
+#include "Key/KeyItem/KeyItem.h"
 
 void GameObjectCleaner::DeleteAllGameObjects()
 {
@@ -67,6 +69,16 @@ void GameObjectCleaner::DeleteAllGameObjects()
 
 	/** チュートリアルを削除 */
 	DeleteGO(FindGO<Tutorial>("Tutorial"));
+
+	/** 鍵取得演出を削除 */
+	DeleteGO(FindGO<KeyGetDirector>("KeyGetDirector"));
+
+	/** 鍵を削除 */
+	QueryGOs<KeyItem>("KeyItem", [](KeyItem* key) -> bool
+		{
+			DeleteGO(key);
+			return true;
+		});
 }
 
 bool GameObjectCleaner::DeleteGameObjectsStep(int step)

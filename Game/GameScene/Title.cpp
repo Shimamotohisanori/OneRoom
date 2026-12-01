@@ -38,7 +38,7 @@ namespace
 	constexpr float DARK_HOLD_MAX = 0.25f;
 
 	/** 次の状態として「かなり暗い」が選ばれる確率(0.0〜1.0) */
-	constexpr float DARK_PROBABILITY = 0.4f;
+	constexpr float DARK_PROBABILITY = 0.3f;
 
 
 	/** スタート文字の位置 */
@@ -188,7 +188,7 @@ void Title::HandleInput()
 
 		SoundManager* sound = FindGO<SoundManager>("soundManager");
 		m_startSE = sound->PlayingSE(enStartGame, false);
-
+		m_startSE2 = sound->PlayingSE(enLightOutSE, false);
 		DeleteGO(m_titleBGM);
 
 		/** ゲームスタートが決定されたことを示すフラグを立てる */
@@ -308,11 +308,21 @@ void Title::UpdateIdleFlicker()
 		/** 通常からは、暗い画像のどちらかへ移る */
 		if (RandomRange(0.0f, 1.0f) < DARK_PROBABILITY)
 		{
+			/** 点滅音を鳴らす */
+			SoundManager* sound = FindGO<SoundManager>("soundManager");
+			sound->PlayingSE(enLightFlashingSE_Dark, false);
+
+			/** 暗い状態へ移る */
 			m_currentImage = enTitleImage_Dark;
 			m_flickerHoldTime = RandomRange(DARK_HOLD_MIN, DARK_HOLD_MAX);
 		}
 		else
 		{
+			/** 点滅音を鳴らす */
+			SoundManager* sound = FindGO<SoundManager>("soundManager");
+			sound->PlayingSE(enLightFlashingSE_LitleDark, false);
+
+			/** 少し暗い状態へ移る */
 			m_currentImage = enTitleImage_LitleDark;
 			m_flickerHoldTime = RandomRange(LITLE_DARK_HOLD_MIN, LITLE_DARK_HOLD_MAX);
 		}

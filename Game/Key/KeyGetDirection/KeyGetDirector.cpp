@@ -3,6 +3,7 @@
 #include "Source/Actor/Player/Player.h"
 #include "GameCamera/GameCamera.h"
 #include "Key/KeyItem/KeyItem.h"
+#include "SoundManager/SoundManager.h"
 namespace
 {
 	
@@ -68,6 +69,10 @@ void KeyGetDirector::Update()
 		/** ここで鍵を出す・SEを鳴らすなどの演出を足せる */
 		if (m_timer >= m_direction.holdTime) 
 		{ 
+			/** 鍵が出現したときのSEを再生 */
+			SoundManager* sound = FindGO<SoundManager>("soundManager");
+			sound->PlayingSE(enMakeKeySE, false);
+
 			m_phase = EnPhase::MoveOut;
 			m_timer = 0.0f; 
 		}
