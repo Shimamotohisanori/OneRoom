@@ -225,6 +225,10 @@ namespace nsK2EngineLow {
 
 	void FrameBuffer::Present(UINT syncInterval)
 	{
-		m_swapChain->Present(syncInterval, 0);
+		//スワップチェインのPresentを呼ぶ。
+		HRESULT hr = m_swapChain->Present(syncInterval, 0);
+		if (FAILED(hr)) {
+			OutputDebugStringA("Present failed\n");
+		}
 	}
 }

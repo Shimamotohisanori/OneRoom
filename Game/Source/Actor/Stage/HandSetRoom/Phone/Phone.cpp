@@ -23,10 +23,10 @@ namespace
 	const std::wstring CORRECT_CODE = L"45967309201";
 
 	/** 電話本体の画像の縦幅 */
-	constexpr float PHONE_SPRITE_HEIGHT = 950.0f;
+	constexpr float PHONE_SPRITE_HEIGHT = 800.0f;
 
 	/** 電話本体の画像の横幅 */
-	constexpr float PHONE_SPRITE_WIDTH = 1100.0f;
+	constexpr float PHONE_SPRITE_WIDTH = 800.0f;
 
 	/** 電話のカーソル画像の縦幅 */
 	constexpr float PHONE_CURSOR_HEIGHT = 80.0f;
@@ -52,8 +52,8 @@ namespace
 	/** 入力数字の位置 */
 	const Vector3 DIGITS_POSITION = Vector3(-20.0f, 290.0f, 0.0f);
 
-	/** Enterボタン選択時のカーソルの倍率(横, 縦, 奥) */
-	const Vector3 ENTER_CURSOR_SCALE = Vector3(1.2f, 0.9f, 1.0f);
+	/** オンフックボタン選択時のカーソルの倍率(横, 縦, 奥) */
+	const Vector3 ON_HOOK_CURSOR_SCALE = Vector3(1.5f, 0.9f, 1.0f);
 	
 	/** エフェクトのスケール */
 	const Vector3 EFFECT_SCALE = Vector3(7.0f, 7.0f, 7.0f);
@@ -79,35 +79,44 @@ namespace
 	constexpr int NONE = -1;
 	constexpr int KEY_COUNT = 13;
 
+	/** オンフックボタンの番号 */
+	constexpr int ON_HOOK_INDEX = 12;
+
+	/** カーソルの明滅の速さ */
+	constexpr float CURSOR_BLINK_SPEED = 6.0f;
+
 	/** 不正解の番号を打った時に減るSAN値 */
 	constexpr int WRONG_CODE_DAMAGE = 20;
 
 	/** 入力数字の右端のX座標(この位置に最後の数字が揃う) */
-	constexpr float DIGITS_RIGHT_X = 220.0f;
+	constexpr float DIGITS_RIGHT_X = 265.0f;
 
 	/** 入力数字のY座標 */
-	constexpr float DIGITS_Y = 290.0f;
+	constexpr float DIGITS_Y = 275.0f;
 
 	/** 数字1桁分の横幅(スケール1.0のとき) */
 	constexpr float DIGIT_WIDTH = 17.0f;
+
+	/** 最後の数字を押してから発信するまでの時間(秒) */
+	constexpr float DIAL_DELAY = 0.8f;
 
 	/** ボタン配置(キーパッドと同じ。画像に合わせて調整してください) */
 	const KeyButton KEY_BUTTONS[KEY_COUNT] =
 	{
 		//  種類                 数字  　座標(x, y)        上    下    左    右
-		{ EnKeyButtonType::Number, 1, {  17.5f,  89.0f}, NONE,    3, NONE,    1 },  // [0]
-		{ EnKeyButtonType::Number, 2, {  105.0f,  89.0f}, NONE,    4,    0,    2 },  // [1]
-		{ EnKeyButtonType::Number, 3, {  193.0f,  89.0f}, NONE,    5,    1, NONE },  // [2]
-		{ EnKeyButtonType::Number, 4, {  17.5f,  5.0f},    0,    6, NONE,    4 },  // [3]
-		{ EnKeyButtonType::Number, 5, {  105.0f,  5.0f},    1,    7,    3,    5 },  // [4]
-		{ EnKeyButtonType::Number, 6, {  193.0f,  5.0f},    2,    8,    4, NONE },  // [5]
-		{ EnKeyButtonType::Number, 7, {  17.5f,  -80.0f},    3,    9, NONE,    7 },  // [6]
-		{ EnKeyButtonType::Number, 8, {  105.0f,  -80.0f},    4,   10,    6,    8 },  // [7]
-		{ EnKeyButtonType::Number, 9, {  193.0f,  -80.0f},    5,   11,    7, NONE },  // [8]
-		{ EnKeyButtonType::Symbol, 0, {  17.5f, -170.0f},    6,   12, NONE,   10 },  // [9]  *
-		{ EnKeyButtonType::Number, 0, {  105.0f, -170.0f},    7,   12,    9,   11 },  // [10] 0
-		{ EnKeyButtonType::Symbol, 0, {  193.0f, -170.0f},    8,   12,   10, NONE },  // [11] #
-		{ EnKeyButtonType::Enter,  0, {  240.0f, -245.0f},   10, NONE, NONE, NONE },  // [12] Enter
+		{ EnKeyButtonType::Number, 1, {  60.0f,  100.0f}, NONE,    3, NONE,    1 },  // [0]
+		{ EnKeyButtonType::Number, 2, {  153.0f, 100.0f}, NONE,    4,    0,    2 },  // [1]
+		{ EnKeyButtonType::Number, 3, {  245.0f, 100.0f}, NONE,    5,    1, NONE },  // [2]
+		{ EnKeyButtonType::Number, 4, {  60.0f,  25.0f},    0,    6, NONE,    4 },  // [3]
+		{ EnKeyButtonType::Number, 5, {  153.0f, 25.0f},    1,    7,    3,    5 },  // [4]
+		{ EnKeyButtonType::Number, 6, {  245.0f, 25.0f},    2,    8,    4, NONE },  // [5]
+		{ EnKeyButtonType::Number, 7, {  60.0f,  -52.0f},    3,    9, NONE,    7 },  // [6]
+		{ EnKeyButtonType::Number, 8, {  153.0f,  -52.0f},    4,   10,    6,    8 },  // [7]
+		{ EnKeyButtonType::Number, 9, {  245.0f,  -52.0f},    5,   11,    7, NONE },  // [8]
+		{ EnKeyButtonType::Symbol, 0, {  60.0f, -127.0f},    6,    12,   12,   10 },  // [9]  *
+		{ EnKeyButtonType::Number, 0, {  153.0f, -127.0f},    7, NONE,    9,   11 },  // [10] 0
+		{ EnKeyButtonType::Symbol, 0, {  245.0f, -127.0f},    8, NONE,   10, NONE },  // [11] #
+		{ EnKeyButtonType::Symbol, 0, {  43.0f, -203.0f}, 9, NONE, NONE,   9 },  // [12] OnHook
 	};
 }
 
@@ -121,6 +130,8 @@ Phone::~Phone()
 	{
 		m_player->SetInputEnabled(true);
 	}
+
+	StopTransmissionSE();
 }
 
 bool Phone::Start()
@@ -169,6 +180,18 @@ void Phone::Update()
 			return;
 		}
 
+		/** 発信待ち中は操作を受け付けない */
+		if (m_isDialing)
+		{
+			m_dialTimer += g_gameTime->GetFrameDeltaTime();
+			if (m_dialTimer >= DIAL_DELAY)
+			{
+				m_isDialing = false;
+				CheckCode();
+			}
+			return;
+		}
+
 		/** カーソルの移動 */
 		UpdateSelection();
 
@@ -183,16 +206,17 @@ void Phone::Update()
 		const KeyButton& selected = KEY_BUTTONS[m_selectedIndex];
 		m_phoneCursor.SetPosition(Vector3(selected.position.x, selected.position.y, 0.0f));
 
-		/** Enterを選んでいるときだけカーソルの大きさを変える */
-		if (selected.type == EnKeyButtonType::Enter)
-		{
-			m_phoneCursor.SetScale(ENTER_CURSOR_SCALE);
-		}
-		else
-		{
-			m_phoneCursor.SetScale(Vector3::One);
-		}
+		/** オンフックボタンを選んでいるときだけカーソルの大きさを変える */
+			if (m_selectedIndex == ON_HOOK_INDEX)
+			{
+				m_phoneCursor.SetScale(ON_HOOK_CURSOR_SCALE);
+			}
+			else
+			{
+				m_phoneCursor.SetScale(Vector3::One);
+			}
 
+		m_cursorBlinkTimer += g_gameTime->GetFrameDeltaTime();
 		m_phoneCursor.Update();
 		m_phoneSprite.Update();
 		m_phoneModel.Update();
@@ -232,7 +256,15 @@ void Phone::Render(RenderContext & rc)
 	{
 		m_phoneSprite.Draw(rc);
 		m_inputFont.Draw(rc);
-		m_phoneCursor.SetMulColor(CURSOR_COLOR);
+		
+		/** 回線が未接続の間はカーソルを明滅させて、オンフックボタンを押すよう促す */
+		Vector4 cursorColor = CURSOR_COLOR;
+		if (!m_isLineConnected)
+		{
+			cursorColor.w = 0.5f + 0.4f * sinf(m_cursorBlinkTimer * CURSOR_BLINK_SPEED);
+		}
+		
+		m_phoneCursor.SetMulColor(cursorColor);
 		m_phoneCursor.Draw(rc);
 		return;
 	}
@@ -261,6 +293,16 @@ bool Phone::IsPlayerInRange() const
 
 void Phone::Interact()
 {
+	/** 発信待ちフラグを折る */
+	m_isDialing = false;
+
+	/** 回線は未接続から始める */
+	m_isLineConnected = false;
+	m_cursorBlinkTimer = 0.0f;
+
+	/** 最初はオンフックボタンを選んでおく */
+	m_selectedIndex = ON_HOOK_INDEX;
+
 	/** 受話器を開いている間はエフェクトを消す */
 	m_canActionEffect.Hide();
 
@@ -276,6 +318,14 @@ void Phone::Interact()
 
 void Phone::Close()
 {
+	/** 発信待ちフラグを折る */
+	m_isDialing = false;
+
+	StopTransmissionSE();
+
+	/** 回線を切る */
+	m_isLineConnected = false;
+
 	/** 受話器を閉じる */
 	m_isPhoneOpen = false;
 
@@ -307,6 +357,16 @@ void Phone::UpdateSelection()
 
 void Phone::PressSelectedKey()
 {
+	/** オンフックボタンは回線の状態に関係なく押せる */
+	if (m_selectedIndex == ON_HOOK_INDEX)
+	{
+		PressOnHook();
+		return;
+	}
+
+	/** 回線がつながっていない間は、他のボタンは反応しない */
+	if (!m_isLineConnected) return;
+
 	/** 現在選択しているボタンの情報を取得 */
 	const KeyButton& key = KEY_BUTTONS[m_selectedIndex];
 
@@ -315,6 +375,9 @@ void Phone::PressSelectedKey()
 	/** ボタンの種類に応じて処理を分岐 */
 	if (key.type == EnKeyButtonType::Number)
 	{
+		/** 最初のボタンを押したら送信音を止める */
+		StopTransmissionSE();
+
 		/** 押した数字に対応するSEを再生 */
 		/** 9→0の順番で並んでいるから既に登録されている音 + (9 - key.number)をする */
 		SoundSE phoneSE = static_cast<SoundSE>(enPhone_9_SE + (9 - key.number));
@@ -322,15 +385,6 @@ void Phone::PressSelectedKey()
 
 		/** 数字ボタンが押された場合は入力した数字を追加 */
 		InputDigit(key.number);
-	}
-	/** Enterボタンが押された場合は入力した数字を判定 */
-	else if (key.type == EnKeyButtonType::Enter)
-	{
-		/** Enterの音を鳴らす */
-		sound->PlayingSE(enPhone_Enter_SE, false);
-
-		/** 入力した数字が正解のコードと一致するかを判定 */
-		CheckCode();
 	}
 	/** Symbol(* や #)は何もしない */
 }
@@ -348,14 +402,21 @@ void Phone::InputDigit(int digit)
 
 	/** 表示用フォントに反映する */
 	m_inputFont.SetText(m_inputText.c_str());
+
+	/** 桁数がそろったら自動発信の待機に入る */
+	if (m_inputText.size() >= MAX_DIGITS)
+	{
+		m_isDialing = true;
+		m_dialTimer = 0.0f;
+	}
 }
 
 void Phone::CheckCode()
 {
-	/** すでに鍵を渡している場合は、入力をリセットして閉じる */
-	if (m_isUnlock) { ResetInput(); Close(); return; }
+	/** すでに鍵を渡している場合は、閉じるだけ */
+	if (m_isUnlock) { Close(); return; }
 
-	if (m_isCorrectPhone && m_inputText == CORRECT_CODE && !m_isUnlock)
+	if (m_isCorrectPhone && m_inputText == CORRECT_CODE)
 	{
 		m_isUnlock = true;
 		Close();
@@ -369,20 +430,16 @@ void Phone::CheckCode()
 		return;
 	}
 
-	/** 不正解:入力が11桁そろっていた時だけ、着信音とSAN値の減少 */
-	if (m_inputText.size() >= MAX_DIGITS)
-	{
-		SoundManager* sound = FindGO<SoundManager>("soundManager");
-		sound->PlayingSE(enRingtoneSE, false);
+	/** 不正解:着信音とSAN値の減少 */
+	SoundManager* sound = FindGO<SoundManager>("soundManager");
+	sound->PlayingSE(enRingtoneSE, false);
 
-		SANCalculation* san = FindGO<SANCalculation>("SANCalculation");
-		if (san != nullptr)
-		{
-			san->SubtractSANValue(WRONG_CODE_DAMAGE);
-		}
+	SANCalculation* san = FindGO<SANCalculation>("SANCalculation");
+	if (san != nullptr)
+	{
+		san->SubtractSANValue(WRONG_CODE_DAMAGE);
 	}
 
-	ResetInput();
 	Close();
 }
 
@@ -393,4 +450,44 @@ void Phone::ResetInput()
 
 	/** 入力表示をリセットする */
 	m_inputFont.SetText(L"");
+}
+
+void Phone::PressOnHook()
+{
+	SoundManager* sound = FindGO<SoundManager>("soundManager");
+
+	if (!m_isLineConnected)
+	{
+		/** 回線をつなぐ */
+		m_isLineConnected = true;
+		
+		/** 長い音なので止められるようにする */
+		StopTransmissionSE();
+		/** 送信音を鳴らす */
+		m_transmissionSE = sound->PlayingSE(enTransmissionSE, false);
+	}
+	else
+	{
+		/** 回線を切る。入力途中の数字も消す */
+		m_isLineConnected = false;
+		ResetInput();
+		
+		/** 送信音を止めてから切断音を鳴らす */
+		StopTransmissionSE();
+
+		/** 切断の音を鳴らす */
+		sound->PlayingSE(enCuttingSE, false);
+	}
+}
+
+void Phone::StopTransmissionSE()
+{
+	if (m_transmissionSE == nullptr) return;
+
+	SoundManager* sound = FindGO<SoundManager>("soundManager");
+	if (sound != nullptr)
+	{
+		sound->StopSE(m_transmissionSE);
+	}
+	m_transmissionSE = nullptr;
 }

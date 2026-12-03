@@ -454,8 +454,26 @@ namespace nsK2EngineLow {
 		m_commandQueue->ExecuteCommandLists(_countof(ppCommandLists), ppCommandLists);
 		// コマンドリストをGPUに流した印。
 		m_isExecuteCommandList = true;
+
+		/** 一時的に追加 */
+		//WaitDraw();
+
 		// ExecuteCommandListsの後にCommitする(DirectXTKの規約)
 		m_directXTKGfxMemroy->Commit(m_commandQueue);
+		
+		// デバイス消失チェック(GarbageCollectの前)
+		HRESULT removed = m_d3dDevice->GetDeviceRemovedReason();
+		if (FAILED(removed)) {
+			char msg[128];
+			sprintf_s(msg, "DeviceRemoved: 0x%08X", static_cast<unsigned>(removed));
+			OutputDebugStringA(msg);
+			FILE* fp = nullptr;
+			fopen_s(&fp, "device_removed.log", "a");
+			if (fp) { fputs(msg, fp); fputs("\n", fp); fclose(fp); }
+			MessageBoxA(nullptr, msg, "GPU Error", MB_OK);
+			ExitProcess(1);
+		}
+
 		m_directXTKGfxMemroy->GarbageCollect();
 
 		// バックバッファを入れ替える。

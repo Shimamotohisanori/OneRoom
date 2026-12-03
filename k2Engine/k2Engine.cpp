@@ -10,6 +10,18 @@ namespace nsK2Engine {
 	K2Engine* g_k2Engine = nullptr;
 	void K2Engine::Init(const InitData& initData)
 	{
+		/////////////////////////////////////////////////////////////////
+		//// デバッグ用の処理なので、何かを操作しない限りは無効化させる
+		//// デバッグレイヤーを有効化(デバイス作成より前に呼ぶ)。
+		//{
+		//	ID3D12Debug* debugController = nullptr;
+		//	if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(&debugController))))
+		//	{
+		//		debugController->EnableDebugLayer();
+		//		debugController->Release();
+		//	}
+		//}
+		////////////////////////////////////////////////////////////////
 		g_k2Engine = this;
 		g_engine = &m_k2EngineLow;
 		g_collisionObjectManager = &m_collisionObjectManager;

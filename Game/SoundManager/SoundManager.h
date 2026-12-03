@@ -44,6 +44,8 @@ enum SoundSE
 	enLightFlashingSE_Dark,
 	enLightFlashingSE_LitleDark,
 	enLightOutSE,
+	enTransmissionSE,
+	enCuttingSE,
 	enSENum
 };
 

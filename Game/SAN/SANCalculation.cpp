@@ -22,10 +22,10 @@ namespace
 	constexpr float NOISE_DAMAGE = 15.0f;
 
 	/** この明るさ以上で回復 */
-	constexpr float LIGHT_BRIGHT_THRESHOLD = 0.002f;
+	constexpr float LIGHT_BRIGHT_THRESHOLD = 0.2f;
 
 	/** この明るさ以下で「暗い」と判定(間は変化なし) */
-	constexpr float LIGHT_DARK_THRESHOLD = 0.001f;
+	constexpr float LIGHT_DARK_THRESHOLD = 0.05f;
 
 	/** 1秒あたりの回復量 */
 	constexpr float LIGHT_RECOVER_PER_SEC = 3.0f;

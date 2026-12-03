@@ -67,6 +67,13 @@ private:
 	/** 入力をリセットする */
 	void ResetInput();
 
+	/** オンフックボタンを押したときの処理 */
+	void PressOnHook();
+
+	/** 送信音を止める */
+	void StopTransmissionSE();
+
+
 private:
 	/** 電話のモデル */
 	ModelRender m_phoneModel;
@@ -95,6 +102,9 @@ private:
 	/** アクション可能な事を知らせるエフェクト */
 	CanActionEffect m_canActionEffect;
 
+	/** 送信音 */
+	SoundSource* m_transmissionSE = nullptr;
+
 	/** 正解の受話器か */
 	bool m_isCorrectPhone = false;
 
@@ -107,8 +117,20 @@ private:
 	/** すでに鍵を渡したか */
 	bool m_isUnlock = false;
 
+	/** 回線がつながっているか(オンフックボタンで切り替え) */
+	bool m_isLineConnected = false;
+
+	/** 11桁そろって発信待ちか */
+	bool m_isDialing = false;
+
 	/** いま選んでいるボタンの番号 */
 	int m_selectedIndex = 4;
+
+	/** カーソル明滅用タイマー */
+	float m_cursorBlinkTimer = 0.0f;
+
+	/** 発信までの待ち時間 */
+	float m_dialTimer = 0.0f;
 
 	/** 入力した数字 */
 	std::wstring m_inputText;
