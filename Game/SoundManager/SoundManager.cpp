@@ -54,7 +54,9 @@ namespace
 		"WhiteNoiseSE",
 		"LightFlashingSE_Dark",
 		"LightFlashingSE_LitleDark",
-		"LightOutSE"
+		"LightOutSE",
+		"TransmissionSE",
+		"CuttingSE"
 	};
 }
 

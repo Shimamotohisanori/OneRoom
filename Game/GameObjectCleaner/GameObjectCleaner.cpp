@@ -24,6 +24,8 @@
 #include "GameScene/Tutorial.h"
 #include "Key/KeyGetDirection/KeyGetDirector.h"
 #include "Key/KeyItem/KeyItem.h"
+#include "SAN/SANWhiteNoise.h"
+#include "Hint/Hint.h"
 
 void GameObjectCleaner::DeleteAllGameObjects()
 {
@@ -64,6 +66,9 @@ void GameObjectCleaner::DeleteAllGameObjects()
 	/** ゴールの光を削除 */
 	DeleteGO(FindGO<GoalLight>("GoalLight"));
 
+	/** SAN白ノイズを削除 */
+	DeleteGO(FindGO<SANWhiteNoise>("SANWhiteNoise"));
+
 	/** SAN赤エフェクトを削除 */
 	DeleteGO(FindGO<SANRedEffect>("SANRedEffect"));
 
@@ -79,6 +84,9 @@ void GameObjectCleaner::DeleteAllGameObjects()
 			DeleteGO(key);
 			return true;
 		});
+
+	/** ヒントを削除 */
+	DeleteGO(FindGO<Hint>("Hint"));
 }
 
 bool GameObjectCleaner::DeleteGameObjectsStep(int step)

@@ -23,6 +23,7 @@
 #include "Fade.h"
 #include "Key/KeyGetDirection/KeyGetDirector.h"
 #include "Tutorial.h"
+#include "Hint/Hint.h"
 namespace
 {
 	/** ローディング画面のファイルパス */
@@ -134,11 +135,11 @@ namespace
 	{
 		/** 初期部屋 */
 		{ LightObject::enLightType_AlwaysOn,   0.0f, -1400.0f,  0.0f,  0.0f },
-		/** プレート部屋のドア前 */
+		/** プレート部屋 */
 		{ LightObject::enLightType_Flicker,  800.0f,  -450.0f,  1.5f,  5.0f },
-		/** 暗室のドア前 */
-		{ LightObject::enLightType_ModelOnly, -800.0f, -250.0f,  0.0f,  0.0f },
-		/** 受話器部屋のドア前 */
+		/** 暗室 */
+		{ LightObject::enLightType_ModelOnly, -800.0f, 0.0f,  0.0f,  0.0f },
+		/** 受話器部屋 */
 		{ LightObject::enLightType_Flicker,  800.0f,   600.0f,  1.0f,  3.0f },
 		/** 廊下(手前) */
 		{ LightObject::enLightType_Flicker,   50.0f,  -450.0f, 10.0f, 30.0f },
@@ -159,6 +160,7 @@ namespace
 		enLoadStep_SkyCube,
 		enLoadStep_LightSetting,
 		enLoadStep_Plate,
+		enLoadStep_Hint,
 		enLoadStep_Key,
 		enLoadStep_SANCalculation,
 		enLoadStep_SANWhiteNoise,
@@ -274,6 +276,13 @@ void LoadingScene::LoadGame()
 	{
 		/** プレートの生成 */
 		NewGO<Plate>(0, "Plate");
+		break;
+	}
+
+	case enLoadStep_Hint:
+	{
+		/** ヒントの生成 */
+		NewGO<Hint>(0, "Hint");
 		break;
 	}
 

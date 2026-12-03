@@ -109,6 +109,9 @@
     <Filter Include="Key\KeyItem">
       <UniqueIdentifier>{e99ec37a-0bb9-4898-ab3a-11c680c50d0d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Hint">
+      <UniqueIdentifier>{22627090-343a-4bc7-9429-acae52774dbc}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -257,6 +260,9 @@
     <ClCompile Include="SAN\SANWhiteNoise.cpp">
       <Filter>SAN</Filter>
     </ClCompile>
+    <ClCompile Include="Hint\Hint.cpp">
+      <Filter>Hint</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -403,6 +409,9 @@
     </ClInclude>
     <ClInclude Include="SAN\SANWhiteNoise.h">
       <Filter>SAN</Filter>
+    </ClInclude>
+    <ClInclude Include="Hint\Hint.h">
+      <Filter>Hint</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
