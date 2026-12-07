@@ -42,6 +42,12 @@ private:
 
 	Vector3 m_position = Vector3::Zero;
 
+	/** 操作案内文字 */
+	FontRender m_promptFont;
+
 	/** 回転と上下の動きのための経過時間 */
 	float m_time = 0.0f;
+
+	/** このフレームに案内文字を出すか */
+	bool m_isPromptVisible = false;
 };

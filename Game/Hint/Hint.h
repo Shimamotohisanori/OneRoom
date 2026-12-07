@@ -14,6 +14,9 @@ public:
 	void Show(int id, const wchar_t* text, float duration = 4.0f);
 	void Show(int id, const wchar_t* text, const Vector3& position, float duration = 4.0f);
 
+	/** ヒントの表示を止める/再開する(止めると、表示中のヒントも消える) */
+	void SetSuppressed(bool isSuppressed);
+
 
 private:
 	/** ヒントの表示を終了する */
@@ -30,5 +33,8 @@ private:
 
 	/** ヒントの表示中かどうか */
 	bool  m_isShowing = false;
+
+	/** ヒントを出さない状態か */
+	bool m_isSuppressed = false;
 };
 

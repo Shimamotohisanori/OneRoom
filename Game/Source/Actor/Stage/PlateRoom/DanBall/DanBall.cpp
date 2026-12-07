@@ -28,6 +28,12 @@ namespace
 	/** エフェクトのスケール */
 	const Vector3 EFFECT_SCALE = Vector3(7.0f, 7.0f, 7.0f);
 
+	/** 矢印エフェクトをプレートからどれだけ上に出すか */
+	const Vector3 ARROW_OFFSET = Vector3(0.0f, 80.0f, 0.0f);
+
+	/** 矢印エフェクトのスケール */
+	const Vector3 ARROW_SCALE = Vector3(7.0f, 7.0f, 7.0f);
+
 	/** 演出用のカメラの設定 */
 	const KeyGetDirection KEY_GET_DIRECTION = {
 		Vector3(800.0f, 30.0f, -390.0f),  // カメラの位置
@@ -112,7 +118,7 @@ void DanBall::Update()
 
 		if (IsPlayerInRange())
 		{
-			m_promptFont.SetText(L"物を取る");
+			m_promptFont.SetText(L"箱を拾う");
 			m_isPromptVisible = true;
 
 			if (m_player->IsInteractTriggered())
@@ -129,14 +135,19 @@ void DanBall::Update()
 		UpdateHeld();
 
 		/** プレートに近いときだけ「置く」案内を出す */
-		if (m_plate != nullptr && m_plate->IsInPlacementRange(m_player->GetPosition()))
+		if (m_plate != nullptr)
 		{
-			m_promptFont.SetText(L"物を置く");
-			m_isPromptVisible = true;
+			m_arrowEffect.Show(m_plate->GetPosition() + ARROW_OFFSET, ARROW_SCALE);
 
-			if (m_player->IsInteractTriggered())
+			if (m_plate->IsInPlacementRange(m_player->GetPosition()))
 			{
-				PlaceOnPlate();
+				m_promptFont.SetText(L"箱を置く");
+				m_isPromptVisible = true;
+
+				if (m_player->IsInteractTriggered())
+				{
+					PlaceOnPlate();
+				}
 			}
 		}
 		break;
@@ -182,6 +193,9 @@ void DanBall::PickUp()
 
 void DanBall::PlaceOnPlate()
 {
+	/** エフェクトを消す */
+	m_arrowEffect.Hide();
+
 	/** 段ボールを置く音を再生 */
 	SoundManager* sound = FindGO<SoundManager>("soundManager");
 	m_putSE = sound->PlayingSE(enPutDanBall, false);

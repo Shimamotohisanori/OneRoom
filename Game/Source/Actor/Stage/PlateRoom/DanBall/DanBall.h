@@ -1,5 +1,6 @@
 #pragma once
 #include "Effect/CanActionEffect.h"
+#include "Effect/ArrowEffect.h"
 /**
  * DanBall.h
  * 段ボールクラス
@@ -81,6 +82,9 @@ private:
 
 	/** アクション可能な事を知らせるエフェクト */
 	CanActionEffect m_canActionEffect;
+
+	/** ここに置くことを知らせる矢印エフェクト */
+	ArrowEffect m_arrowEffect;
 
 	/** 取得済みか */
 	bool m_isPickedUp = false;

@@ -3,6 +3,7 @@
 enum class EffectID
 {
 	EffectID_CanAction,/** アクションを起こせるエフェクト */
+	EffectID_Arrow,/** 矢印エフェクト */
 	EffectID_Num/** エフェクトの数 */
 };
 
