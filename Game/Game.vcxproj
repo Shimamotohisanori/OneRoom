@@ -225,6 +225,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="EffectManager\EffectManager.cpp" />
+    <ClCompile Include="Effect\ArrowEffect.cpp" />
     <ClCompile Include="Effect\CanActionEffect.cpp" />
     <ClCompile Include="Flashlight\Flashlight.cpp" />
     <ClCompile Include="GameCamera\GameCamera.cpp" />
@@ -238,6 +239,7 @@
     <ClCompile Include="GameScene\Pause.cpp" />
     <ClCompile Include="GameScene\Title.cpp" />
     <ClCompile Include="GameScene\Tutorial.cpp" />
+    <ClCompile Include="GaugeSpriteRender\GaugeSpriteRender.cpp" />
     <ClCompile Include="Hint\Hint.cpp" />
     <ClCompile Include="IntroductionUI\IntroductionUI.cpp" />
     <ClCompile Include="Key\Key.cpp" />
@@ -282,6 +284,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EffectManager\EffectManager.h" />
+    <ClInclude Include="Effect\ArrowEffect.h" />
     <ClInclude Include="Effect\CanActionEffect.h" />
     <ClInclude Include="Flashlight\Flashlight.h" />
     <ClInclude Include="GameCamera\GameCamera.h" />
@@ -295,6 +298,7 @@
     <ClInclude Include="GameScene\Pause.h" />
     <ClInclude Include="GameScene\Title.h" />
     <ClInclude Include="GameScene\Tutorial.h" />
+    <ClInclude Include="GaugeSpriteRender\GaugeSpriteRender.h" />
     <ClInclude Include="Hint\Hint.h" />
     <ClInclude Include="IntroductionUI\IntroductionUI.h" />
     <ClInclude Include="Key\Key.h" />

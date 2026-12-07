@@ -31,7 +31,7 @@ namespace
 	constexpr float LIGHT_RECOVER_PER_SEC = 3.0f;
 
 	/** 暗いときの1秒あたりの減少量 */
-	constexpr float DARK_DAMAGE_PER_SEC = 1.5f;
+	constexpr float DARK_DAMAGE_PER_SEC = 21.5f;
 
 	/** 暗い状態がこの秒数続いてから減り始める */
 	constexpr float DARK_GRACE_TIME = 3.0f;

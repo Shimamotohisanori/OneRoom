@@ -1,4 +1,6 @@
 #pragma once
+#include "GaugeSpriteRender/GaugeSpriteRender.h"
+
 /**
  * GameOverDirector.h
  * ゲームオーバー演出クラス
@@ -9,6 +11,7 @@ class Player;
 class GameCamera;
 class SoundManager;
 class Fade;
+class Hint;
 
 class GameOverDirector : public IGameObject
 {
@@ -59,6 +62,13 @@ private:
 	/** ゲーム中のUIを消す */
 	void HideUI();
 
+	/** Bボタン長押しでスキップする入力の処理 */
+	void UpdateSkipInput(float deltaTime);
+
+	/** 演出をスキップしてブラックアウトへ移る */
+	void Skip();
+
+
 private:
 	EnState m_state = EnState::enState_FadeOut;
 
@@ -76,6 +86,12 @@ private:
 	float m_turnToPitch = 0.0f;
 	float m_turnTime = 0.0f;
 	float m_turnDuration = 0.0f;
+
+	/** Bボタンを押し続けている時間 */
+	float m_skipHoldTimer = 0.0f;
+
+	/** スキップされたか */
+	bool m_isSkipped = false;
 
 	/** 見回しの何番目か */
 	int m_lookIndex = 0;
@@ -109,4 +125,20 @@ private:
 
 	/** 顔を照らす専用のライト(懐中電灯の光源より手前の顔にも光を当てるため) */
 	SpotLight m_scareLight;
+
+	/** Bボタンの画像 */
+	SpriteRender m_bButtonSprite;
+
+	/** ゲージ用シェーダーへ渡すデータ。radialGauge.fx の GaugeCb と並びを合わせる */
+	struct SGaugeData
+	{
+		float fill;		// 溜まった割合(0~1)
+		float pad[3];	// 16バイト境界に合わせる
+	};
+
+	/** スキップのゲージ(緑) */
+	GaugeSpriteRender m_gaugeSprite;
+
+	/** ゲージのデータ。描画のたびに読まれるのでメンバとして持ち続ける */
+	SGaugeData m_gaugeData = { 0.0f,{ 0.0f, 0.0f, 0.0f } };
 };

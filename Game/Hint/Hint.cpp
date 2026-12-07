@@ -44,8 +44,8 @@ void Hint::Show(int id, const wchar_t* text, float duration)
 
 void Hint::Show(int id, const wchar_t* text, const Vector3& position, float duration)
 {
-	/** 表示済みか、他のヒントを表示中なら出さない */
-	if (m_shownIds.count(id) > 0 || m_isShowing) { return; }
+	/** 抑制中か、表示済みか、他のヒントを表示中なら出さない */
+	if (m_isSuppressed || m_shownIds.count(id) > 0 || m_isShowing) { return; }
 	m_shownIds.insert(id);
 
 	m_font.SetPosition(position);
@@ -53,6 +53,15 @@ void Hint::Show(int id, const wchar_t* text, const Vector3& position, float dura
 	m_duration = duration;
 	m_timer = 0.0f;
 	m_isShowing = true;
+}
+
+void Hint::SetSuppressed(bool isSuppressed)
+{
+	/** ヒントの表示を抑制するかどうか */
+	m_isSuppressed = isSuppressed;
+
+	/** 抑制を始めたら、今出ているヒントもすぐ消す */
+	if (isSuppressed) { m_isShowing = false; }
 }
 
 void Hint::Update()

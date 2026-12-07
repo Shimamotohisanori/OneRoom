@@ -9,13 +9,57 @@
 #include "SAN/SANRedEffect.h"
 #include "Key/KeyUI/KeyUI.h"
 #include "IntroductionUI/IntroductionUI.h"
+#include "Hint/Hint.h"
 
 namespace
 {
-	/** 顔のモデル(実際のパスに差し替える) */
+	/** 見回しの目標。yaw / pitch(度数)と、そこへ向くまでの秒数 */
+	struct LookPoint
+	{
+		float yaw;
+		float pitch;
+		float time;
+	};
+	const LookPoint LOOK_POINTS[] =
+	{
+		{ 40.0f, -5.0f, 1.4f },	// 右を見る
+		{ -45.0f,-5.0f, 2.2f },	// 左を見る
+		{ 20.0f, -5.0f, 1.6f },	// 少し右を見る
+		{ 0.0f,  0.0f, 1.0f },	// 正面に戻る
+	};
+	constexpr int LOOK_POINT_NUM = sizeof(LOOK_POINTS) / sizeof(LOOK_POINTS[0]);
+
+	/** 顔のモデル */
 	const char* FACE_MODEL_PATH = "Assets/modelData/Monster/Monster.tkm";
 
+	/** Bボタンの画像パス */
+	const char* B_BUTTON_SPRITE_PATH = "Assets/sprite/Button/BButton.dds";
+
+	/** ゲージのシェーダー */
+	const char* GAUGE_FX_FILE_PATH = "Assets/shader/radialGauge.fx";
+
+	/** Bボタンの画像の表示位置 */
+	const Vector3 B_BUTTON_POSITION = Vector3(850.0f, -450.0f, 0.0f);
+
+	/** 全身モデルなので、顔を大きく見せるにはスケールを上げる */
+	const Vector3 FACE_SCALE = Vector3(1.0f, 1.0f, 1.0f);
+
+	/** 演出をする位置(廊下の中間あたり)。プレイヤー座標なので、Yは歩いているときの値に合わせる */
+	const Vector3 DIRECTION_POSITION = Vector3(50.0f, 0.0f, 150.0f);
+
+	/** 顔を照らすライトの設定 */
+	const Vector3 SCARE_LIGHT_COLOR = Vector3(0.5f, 0.5f, 0.5f);
+	constexpr float SCARE_LIGHT_RANGE = 250.0f;
+	constexpr float SCARE_LIGHT_ANGLE_DEG = 70.0f;
+	constexpr float SCARE_LIGHT_POW = 1.0f;
+
 	constexpr float DEG_TO_RAD = 3.14159265f / 180.0f;
+
+	/** Bボタン画像の横幅 */
+	constexpr float B_BUTTON_WIDTH = 100.0f;
+
+	/** Bボタン画像の高さ */
+	constexpr float B_BUTTON_HEIGHT = 100.0f;
 
 	/** カメラの高さ(GameCamera の CAMERA_HEIGHT_ADJUSTMENT と同じ値にする) */
 	constexpr float CAMERA_HEIGHT = 70.0f;
@@ -44,22 +88,6 @@ namespace
 	constexpr float BLACKOUT_FADE_TIME = 0.02f;
 	constexpr float BLACKOUT_HOLD_TIME = 1.5f;
 
-	/** 見回しの目標。yaw / pitch(度数)と、そこへ向くまでの秒数 */
-	struct LookPoint
-	{
-		float yaw;
-		float pitch;
-		float time;
-	};
-	const LookPoint LOOK_POINTS[] =
-	{
-		{ 40.0f, -5.0f, 1.4f },	// 右を見る
-		{ -45.0f,-5.0f, 2.2f },	// 左を見る
-		{ 20.0f, -5.0f, 1.6f },	// 少し右を見る
-		{ 0.0f,  0.0f, 1.0f },	// 正面に戻る
-	};
-	constexpr int LOOK_POINT_NUM = sizeof(LOOK_POINTS) / sizeof(LOOK_POINTS[0]);
-
 	/** モデルの原点(足元)から顔の中心までの高さ(スケール1.0のとき)。3ds Maxで測る */
 	constexpr float FACE_HEIGHT_IN_MODEL = 0.0f;
 
@@ -73,23 +101,14 @@ namespace
 	/** 振り返ったときの視線の角度(度数)。マイナスで下向き。光を床や壁に当てるため */
 	constexpr float BEHIND_PITCH = -12.0f;
 
-	/** 全身モデルなので、顔を大きく見せるにはスケールを上げる */
-	const Vector3 FACE_SCALE = Vector3(1.0f, 1.0f, 1.0f);
-
 	/** 顔がカメラの方を向くための補正。モデルの正面が逆なら 0 にする */
 	constexpr float FACE_YAW_OFFSET_DEG = 180.0f;
 
-	/** 演出をする位置(廊下の中間あたり)。プレイヤー座標なので、Yは歩いているときの値に合わせる */
-	const Vector3 DIRECTION_POSITION = Vector3(50.0f, 0.0f, 150.0f);
-
-	/** 顔を照らすライトの設定 */
-	const Vector3 SCARE_LIGHT_COLOR = Vector3(0.5f, 0.5f, 0.5f);
-	constexpr float SCARE_LIGHT_RANGE = 250.0f;
-	constexpr float SCARE_LIGHT_ANGLE_DEG = 70.0f;
-	constexpr float SCARE_LIGHT_POW = 1.0f;
-
 	/** ライトを、カメラよりどれだけ後ろに置くか */
 	constexpr float SCARE_LIGHT_BACK_OFFSET = 10.0f;
+
+	/** スキップに必要なBボタンの長押し時間(秒) */
+	constexpr float SKIP_HOLD_TIME = 5.0f;
 }
 
 GameOverDirector::GameOverDirector()
@@ -100,14 +119,39 @@ GameOverDirector::~GameOverDirector()
 {
 	/** 次のプレイに消灯が残らないようにする */
 	LightObject::SetAllLightsOff(false);
+
+	/** 次のプレイでヒントが出なくならないように戻す */
+	if (auto* hint = FindGO<Hint>("Hint")) { hint->SetSuppressed(false); }
 }
 
 bool GameOverDirector::Start()
 {
+
+	/** 演出中はヒントを出さない */
+	if (auto* hint = FindGO<Hint>("Hint")) { hint->SetSuppressed(true); }
+
 	m_player = FindGO<Player>("Player");
 	m_gameCamera = FindGO<GameCamera>("GameCamera");
 	m_soundManager = FindGO<SoundManager>("soundManager");
 	m_fade = FindGO<Fade>("Fade");
+
+	/** Bボタンの画像を初期化 */
+	m_bButtonSprite.Init(B_BUTTON_SPRITE_PATH,B_BUTTON_WIDTH,B_BUTTON_HEIGHT);
+	m_bButtonSprite.SetPosition(B_BUTTON_POSITION);
+	m_bButtonSprite.Update();
+
+	/** ゲージ用のスプライト(ボタンと同じ画像を、ゲージシェーダーで描く) */
+	SpriteInitData gaugeInit;
+	gaugeInit.m_ddsFilePath[0] = B_BUTTON_SPRITE_PATH;
+	gaugeInit.m_fxFilePath = GAUGE_FX_FILE_PATH;
+	gaugeInit.m_width = static_cast<UINT>(B_BUTTON_WIDTH);
+	gaugeInit.m_height = static_cast<UINT>(B_BUTTON_HEIGHT);
+	gaugeInit.m_alphaBlendMode = AlphaBlendMode_Trans;
+	gaugeInit.m_expandConstantBuffer = &m_gaugeData;
+	gaugeInit.m_expandConstantBufferSize = sizeof(m_gaugeData);
+	m_gaugeSprite.Init(gaugeInit);
+	m_gaugeSprite.SetPosition(B_BUTTON_POSITION);
+	m_gaugeSprite.Update();
 
 	/** 顔のモデルを初期化(最初は表示しない) */
 	m_faceModel.Init(FACE_MODEL_PATH);
@@ -142,6 +186,10 @@ void GameOverDirector::Update()
 {
 	const float deltaTime = g_gameTime->GetFrameDeltaTime();
 	m_stateTimer += deltaTime;
+
+
+	/** Bボタン長押しでスキップする入力の処理 */
+	UpdateSkipInput(deltaTime);
 
 	switch (m_state)
 	{
@@ -214,7 +262,9 @@ void GameOverDirector::Update()
 		{
 			/** 真っ暗になってから、顔を消す */
 			m_isFaceVisible = false;
-			if (m_stateTimer >= BLACKOUT_HOLD_TIME) { ChangeState(EnState::enState_Finished); }
+
+			/** スキップ時は、暗くなったらすぐ終わる */
+			if (m_isSkipped || m_stateTimer >= BLACKOUT_HOLD_TIME) { ChangeState(EnState::enState_Finished); }
 		}
 		break;
 
@@ -230,6 +280,16 @@ void GameOverDirector::Update()
 
 void GameOverDirector::Render(RenderContext& rc)
 {
+	/** Bボタンの画像を描画する */
+	m_bButtonSprite.Draw(rc);
+
+	/** 押している間だけ、ボタンの上に緑のゲージを重ねる */
+	if (m_gaugeData.fill > 0.0f)
+	{
+		m_gaugeSprite.Draw(rc);
+	}
+
+	/** 顔モデルを描画する */
 	if (m_isFaceVisible)
 	{
 		m_faceModel.Draw(rc);
@@ -304,7 +364,7 @@ void GameOverDirector::ChangeState(EnState next)
 	}
 	case EnState::enState_Blackout:
 		/** 音も画面も、急に切る */
-		m_soundManager->StopSE(m_scareSE);
+		if (m_scareSE != nullptr) { m_soundManager->StopSE(m_scareSE); }
 		m_scareLight.SetColor(g_vec3Zero);
 		m_scareLight.Update();
 		m_fade->StartFadeOut(Vector3(0.0f, 0.0f, 0.0f), BLACKOUT_FADE_TIME);
@@ -382,4 +442,38 @@ void GameOverDirector::HideUI()
 	if (auto* ui = FindGO<SANUI>("SanUI")) { DeleteGO(ui); }
 	if (auto* ui = FindGO<KeyUI>("KeyUI")) { DeleteGO(ui); }
 	if (auto* ui = FindGO<IntroductionUI>("IntroductionUI")) { DeleteGO(ui); }
+}
+
+void GameOverDirector::UpdateSkipInput(float deltaTime)
+{
+	/** すでにスキップ済み、またはブラックアウト以降は受け付けない */
+	if (m_isSkipped ||
+		m_state == EnState::enState_Blackout ||
+		m_state == EnState::enState_Finished)
+	{
+		return;
+	}
+
+	if (g_pad[0]->IsPress(enButtonB))
+	{
+		m_skipHoldTimer += deltaTime;
+		if (m_skipHoldTimer >= SKIP_HOLD_TIME)
+		{
+			Skip();
+		}
+	}
+	else
+	{
+		/** 離したらリセット */
+		m_skipHoldTimer = 0.0f;
+	}
+
+	/** 長押しの進み具合をゲージへ反映する */
+	m_gaugeData.fill = (std::min)(m_skipHoldTimer / SKIP_HOLD_TIME, 1.0f);
+}
+
+void GameOverDirector::Skip()
+{
+	m_isSkipped = true;
+	ChangeState(EnState::enState_Blackout);
 }

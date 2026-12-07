@@ -112,6 +112,9 @@
     <Filter Include="Hint">
       <UniqueIdentifier>{22627090-343a-4bc7-9429-acae52774dbc}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GaugeSpriteRender">
+      <UniqueIdentifier>{8abde431-1705-493a-a033-f8b6f1d2e9d3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -263,6 +266,12 @@
     <ClCompile Include="Hint\Hint.cpp">
       <Filter>Hint</Filter>
     </ClCompile>
+    <ClCompile Include="Effect\ArrowEffect.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="GaugeSpriteRender\GaugeSpriteRender.cpp">
+      <Filter>GaugeSpriteRender</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -412,6 +421,12 @@
     </ClInclude>
     <ClInclude Include="Hint\Hint.h">
       <Filter>Hint</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect\ArrowEffect.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="GaugeSpriteRender\GaugeSpriteRender.h">
+      <Filter>GaugeSpriteRender</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

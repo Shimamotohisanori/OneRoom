@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "KeyItem.h"
 #include "Source/Actor/Player/Player.h"
 #include "Key/Key.h"
@@ -22,9 +22,15 @@ namespace
 	constexpr float BOB_HEIGHT = 5.0f;
 	constexpr float BOB_SPEED = 2.0f;
 
+	/** 案内文字のスケール */
+	constexpr float PROMPT_FONT_SCALE = 1.5f;
+
 	/** エフェクトの位置オフセットとスケール */
 	const Vector3 EFFECT_OFFSET = Vector3(0.0f, 40.0f, 0.0f);
 	const Vector3 EFFECT_SCALE = Vector3(7.0f, 7.0f, 7.0f);
+
+	/** 案内文字の表示位置(画面中心が原点、下がマイナス) */
+	const Vector3 PROMPT_POSITION = Vector3(-100.0f, -100.0f, 0.0f);
 }
 
 bool KeyItem::Start()
@@ -37,11 +43,19 @@ bool KeyItem::Start()
 	m_player = FindGO<Player>("Player");
 	m_key = FindGO<Key>("Key");
 	m_director = FindGO<KeyGetDirector>("KeyGetDirector");
+
+	m_promptFont.SetPosition(PROMPT_POSITION);
+	m_promptFont.SetScale(PROMPT_FONT_SCALE);
+	m_promptFont.SetColor(Vector4::White);
+	m_promptFont.SetText(L"鍵を取る");
 	return true;
 }
 
 void KeyItem::Update()
 {
+	/** 毎フレーム非表示から始める */
+	m_isPromptVisible = false;
+
 	/** くるくる回って、ふわふわ浮かせて目立たせる */
 	m_time += g_gameTime->GetFrameDeltaTime();
 
@@ -66,20 +80,32 @@ void KeyItem::Update()
 	m_canActionEffect.UpdateVisibility(m_position + EFFECT_OFFSET, m_player->GetPosition(), EFFECT_SCALE);
 
 	/** 取る */
-	if (IsPlayerInRange() && m_player->IsInteractTriggered())
+	if (IsPlayerInRange())
 	{
-		m_canActionEffect.Hide();
-		m_key->AddKey();
-		/** ここで取得SEを鳴らす */
-		SoundManager* sound = FindGO<SoundManager>("soundManager");
-		sound->PlayingSE(enGetKeySE, false);
-		DeleteGO(this);
+		/** 案内文字を表示 */
+		m_isPromptVisible = true;
+
+		if (m_player->IsInteractTriggered())
+		{
+			m_canActionEffect.Hide();
+			m_key->AddKey();
+			/** ここで取得SEを鳴らす */
+			SoundManager* sound = FindGO<SoundManager>("soundManager");
+			sound->PlayingSE(enGetKeySE, false);
+			DeleteGO(this);
+		}
 	}
 }
 
 void KeyItem::Render(RenderContext& rc)
 {
 	m_model.Draw(rc);
+
+	/** 操作案内文字の描画 */
+	if (m_isPromptVisible)
+	{
+		m_promptFont.Draw(rc);
+	}
 }
 
 bool KeyItem::IsPlayerInRange() const

@@ -32,8 +32,8 @@ namespace
 	const KeyHintData KEY_HINTS[KEY_HINT_NUM] =
 	{
 		{ L"スイッチを押せる物を探そう...",		30.0f },	// 0個
-		{ L"明るさが変わると、何かが変わるかも",	60.0f },	// 1個(暗闇の謎へ誘導)
-		{ L"どれか一つが正解の受話器だ",			60.0f },	// 2個
+		{ L"明るさが変わると、何かが変わるかも",	30.0f },	// 1個(暗闇の謎へ誘導)
+		{ L"どれか一つが正解の受話器だ",			30.0f },	// 2個
 		{ L"鍵が集まった。脱出しよう！",			0.0f },		// 3個(すぐ表示)
 	};
 }
@@ -93,7 +93,7 @@ void Key::Update()
 		if (m_keyCount == DARK_ROOM_KEY_COUNT)
 		{
 			/** 暗い部屋のヒントだけ表示位置を変える */
-			m_hint->Show(hintId, data.text, DARK_ROOM_HINT_POSITION, HINT_DISPLAY_TIME);
+			m_hint->Show(hintId, data.text, DARK_ROOM_HINT_POSITION);
 		}
 		else
 		{
