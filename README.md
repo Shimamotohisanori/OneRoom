@@ -1,7 +1,6 @@
 # OneRoom
 
-> 📷 **【ここに画像を入れる】タイトル画面のスクリーンショット**  
-> `<img width="500" height="300" alt="Title" src="images/Title_本番用.png" />`
+<img width="500" height="300" alt="Title_本番用" src="https://github.com/user-attachments/assets/3f16de00-f7d1-4ea8-836d-fea4c7532baf" />
 
 ### 河原電子ビジネス専門学校　ゲームクリエイター科(28卒)
 
@@ -285,26 +284,24 @@ SAN値は次のルールで増減します。
 
 >「明るい場所にいたい」けれど「ライトを消さないと解けない謎もある」という、**明るさと暗さの駆け引き**がこのゲームの軸です。
 
-> 📷 **【ここに画像を入れる】SAN値が変化していく様子のGIF**  
-> 例：`<img width="500" height="300" alt="SAN" src="images/SAN.gif" />`
+<img width="500" height="300" alt="SAN" src="https://github.com/user-attachments/assets/5b828d80-db2b-417f-a204-71279d97ce4f" />
 
 [↑目次に戻る](#toc)  
 
 # 工夫した点
 
 ### ①ゲームオーバー演出をスキップできるようにした
->**なぜ**  
+>**理由**  
 ホラーゲームの脅かし演出は魅力ですが、何度もゲームオーバーになると「また怖い演出を見なければいけない」ことがリトライのストレスになり、怖がりな人がプレイをやめてしまう原因になると考えたためです。
 
->**どのように**  
+>**どうしたか**  
 演出中に**Bボタンを5秒長押し**するとスキップできるようにしました。  
 押している間はボタン画像の上に**緑の円形ゲージ**が溜まっていきます。ゲージは自作シェーダー(radialGauge.fx)で描画しています。
 
 >**どう改善されたか**  
 長押し式にしたことで**誤ってスキップしてしまうことが無く**、初めての人は演出を最後まで楽しめ、2回目以降の人はすぐにリトライできるようになりました。
 
-> 📷 **【ここに画像を入れる】Bボタン長押しでスキップしているGIF**  
-> 例：`<img width="500" height="300" alt="SkipGameOver" src="images/SkipGameOver.gif" />`
+<img width="500" height="300" alt="SkipGameOver" src="https://github.com/user-attachments/assets/f2e8867e-79a0-4ed1-8554-0ae2194e5deb" />
 
 ### GameOverDirector.cpp
 ```c++
@@ -318,10 +315,10 @@ m_gaugeData.fill = (std::min)(m_skipHoldTimer / SKIP_HOLD_TIME, 1.0f);
 [↑目次に戻る](#toc)  
 
 ### ②SAN値によって文字色・画面の色が変わるようにした
->**なぜ**  
+>**理由**  
 数字が減っていくだけでは、プレイヤーが画面の隅を見ていないと危険に気づけないためです。
 
->**どのように**  
+>**どうしたか**  
 ・SAN値の文字色を**緑(100) → 白(50) → 赤(0)** と滑らかに変化させました。  
 ・SAN値が60以下になると**画面の縁が赤くなり**、SAN値が低いほど**速く脈打つ**ようにしました。  
 ・同時に**心臓の音**を鳴らし、SAN値が低いほど再生速度(ピッチ)を上げて、鼓動が速くなるようにしました。
@@ -329,9 +326,7 @@ m_gaugeData.fill = (std::min)(m_skipHoldTimer / SKIP_HOLD_TIME, 1.0f);
 >**どう改善されたか**  
 目(色・赤み)と耳(心臓音)の両方で危険を伝えるので、**UIを見ていなくても「明るい所へ行かなきゃ」と気づける**ようになりました。
 
-> 📷 **【ここに画像を入れる】SAN値ごとの画面比較(3枚を横に並べる)**  
-> 例：`<img width="300" alt="SAN_Green" src="images/SAN_Green.png" />` `<img width="300" alt="SAN_White" src="images/SAN_White.png" />` `<img width="300" alt="SAN_Red" src="images/SAN_Red.png" />`  
-> (左から SAN100：緑 ／ SAN51：白 ／ SAN11：赤)
+<img width="500" height="300" alt="SAN_Green" src="https://github.com/user-attachments/assets/fbc25785-27c7-4c09-a75d-827f2a5042c1" /> <img width="500" height="300" alt="SAN_White" src="https://github.com/user-attachments/assets/d9ebc8cf-b173-4a16-ac55-2dabaffe748d" /> <img width="500" height="300" alt="SAN_Red" src="https://github.com/user-attachments/assets/4c7064b0-0e96-435c-a6f1-22eeef5709e2" />
 
 ### SANCalculation.cpp
 ```c++
@@ -360,17 +355,16 @@ m_heartSound->SetFrequencyRatio(pitch);
 [↑目次に戻る](#toc)  
 
 ### ③インタラクトできるオブジェクトにエフェクトを付けた
->**なぜ**  
+>**理由**  
 暗い部屋では、どれが調べられる物なのか分からず、プレイヤーが迷ってしまうためです。
 
->**どのように**  
+>**どうしたか**  
 Effekseerで作ったチェックマークのエフェクトを、プレイヤーが**一定距離以内**にいて、かつカメラとの**間に壁が無い**時だけ表示するようにしました。壁があるかどうかは、物理エンジンのレイキャストで判定しています。
 
 >**どう改善されたか**  
 壁越しにエフェクトが透けて見える違和感が無くなり、**近づくと自然に気づける誘導**になりました。
 
-> 📷 **【ここに画像を入れる】エフェクトが表示されている画像**  
-> 例：`<img width="500" height="300" alt="CanActionEffect" src="images/CanActionEffect.png" />`
+<img width="500" height="500" alt="CanActionEffect" src="https://github.com/user-attachments/assets/235fbcc8-da99-4b9b-8282-e2cc92631c02" />
 
 ### CanActionEffect.cpp
 ```c++
@@ -396,10 +390,10 @@ void CanActionEffect::UpdateVisibility(const Vector3& effectPos, const Vector3& 
 [↑目次に戻る](#toc)  
 
 ### ④ヒントを付けて謎解きの難易度を調整した
->**なぜ**  
+>**理由**  
 謎が解けずに詰まってしまうと、ホラーの緊張感よりもイライラの方が大きくなってしまうためです。
 
->**どのように**  
+>**どうしたか**  
 各部屋に入った時に、答えそのものではなく**「考える方向」だけを示す**一言ヒントを表示するようにしました。  
 ・受話器の部屋：「どれか一つが正解の受話器だ」  
 ・プレートの部屋：「スイッチを押せる物を探そう…」  
@@ -408,52 +402,49 @@ void CanActionEffect::UpdateVisibility(const Vector3& effectPos, const Vector3& 
 >**どう改善されたか**  
 答えを教えないので**「自分で解けた」という達成感を残しつつ**、詰まってしまうことを減らせました。
 
-> 📷 **【ここに画像を入れる】ヒントの画像3枚**  
-> 例：`<img width="500" alt="Hint_Phone" src="images/Hint_Phone.png" />`  
-> 　　`<img width="500" alt="Hint_Plate" src="images/Hint_Plate.png" />`  
-> 　　`<img width="500" alt="Hint_Dark" src="images/Hint_Drak.png" />`
+<img width="700" height="150" alt="Hint_Plate" src="https://github.com/user-attachments/assets/007842e0-d8d7-4ca7-955e-3e2823dd3ae4" />  
+<img width="700" height="150" alt="Hint_Drak" src="https://github.com/user-attachments/assets/7fffa005-c0df-4483-9495-95fe4d290506" />  
+<img width="700" height="150" alt="Hint_Phone" src="https://github.com/user-attachments/assets/9d88b637-f75b-4d58-9d3f-6953b816f400" />  
 
 [↑目次に戻る](#toc)  
 
 ### ⑤ライトの点滅でホラーらしさを表現した
->**なぜ**  
+>**理由**  
 一定のリズムで点滅するライトは機械的で、怖さよりも「作られた演出」っぽさが出てしまうためです。
 
->**どのように**  
+>**どうしたか**  
 「安定して点いている時間」と「チカチカする時間」を**毎回乱数で変える**ようにしました。(詳しくは[技術アピール①](#①ライトの点滅処理とライト自体を発光させる処理)で説明しています)
 
 >**どう改善されたか**  
 次にいつ消えるか予測できないので、**プレイヤーが常に不安を感じる空間**になりました。
 
-> 📷 **【ここに画像を入れる】ライトが点滅しているGIF(2つ)**  
-> 例：`<img width="500" height="300" alt="Light_Flash" src="images/Light_Flash.gif" />`  
-> 　　`<img width="500" height="300" alt="Light_Flash_2" src="images/Light_Flash_2.gif" />`
+<img width="500" height="300" alt="Light_Flash_2" src="https://github.com/user-attachments/assets/65855582-6fa2-468c-bf5e-5ad0389bd8a8" />
 
 [↑目次に戻る](#toc)  
 
 ### ⑥カメラワークで「どこで何が起きたか」を分かりやすくした
->**なぜ**  
+>**理由**  
 謎を解いた時に鍵が離れた場所に出てくると、プレイヤーには**どこに出たのか分からない**ためです。
 
->**どのように**  
+>**どうしたか**  
 謎を解くと、カメラが自動で鍵の出現場所へ移動し、鍵を映して少し止まり、元の視点へ戻るようにしました。(詳しくは[技術アピール④](#④カメラワークに関する処理)で説明しています)
 
 >**どう改善されたか**  
 「謎を解いた → 鍵が出た」という流れがひと目で伝わり、**次にどこへ行けばいいか迷わなくなりました**。
 
 > 📷 **【ここに画像を入れる】鍵取得時のカメラワークのGIF**  
-> 例：`<img width="500" height="300" alt="Camera_Work" src="images/Camera_Work.gif" />`
+<img width="500" height="300" alt="Camera_Work" src="https://github.com/user-attachments/assets/e7292a09-f154-4d0f-b091-858d301b6c38" />
 
 [↑目次に戻る](#toc)  
 
 # 技術アピール
 
 ### ①ライトの点滅処理と、ライト自体を発光させる処理
->**なぜ**  
+>**理由**  
 エンジンのスポットライトは「床や壁を照らす光」しか出せず、**ライトのモデル自体は光りません**。  
 そのため、光が点滅しても蛍光灯の見た目は明るいまま、という違和感がありました。
 
->**どのように**  
+>**どうしたか**  
 ・**点滅**：「安定(Stable)」と「チカチカ(Burst)」の2つの状態を持つステートマシンにし、点いている時間・チカチカの回数(3～8回)・1回ごとの明るさを、すべて乱数で決めるようにしました。  
 ・**発光**：自己発光シェーダー(emissiveLight.fx)を自作しました。ライティングを行わずに、テクスチャの色に発光色を掛けて出力するので、ブルームで自然ににじんで光ります。  
 ・**同期**：スポットライトとシェーダーに**同じ明るさの値**を渡すことで、光とモデルの点滅をぴったり合わせました。
@@ -530,11 +521,11 @@ cbuffer EmissiveCb : register(b1)
 [↑目次に戻る](#toc)  
 
 ### ②一人称視点で、懐中電灯やオブジェクトを視点に追従させる処理
->**なぜ**  
+>**理由**  
 懐中電灯をカメラに完全に固定すると、視点を動かした時に**「画面に貼り付いた画像」のように見えて不自然**でした。  
 また、右手に持ったモデルの位置から光を出すと、光が画面の中央からズレてしまう問題がありました。
 
->**どのように**  
+>**どうしたか**  
 ・**手持ちの遅れ**：ライトの向きを、カメラの向きへ毎フレーム少しずつ近づける(Lerp)ことで、少し遅れてついてくるようにしました。  
 ・**光を中央に集める**：光の出口はモデルの先端、狙う先は**カメラの前方400の位置**にして、右手から出た光が画面の中央に集まるようにしました。  
 ・**真上・真下対策**：真上や真下を向いた時に外積の計算が崩れる場合は、カメラの右方向を代わりに使い、回転が壊れないようにしました。  
@@ -544,8 +535,7 @@ cbuffer EmissiveCb : register(b1)
 視点を動かすとライトが少し遅れてついてくる**「手に持っている感覚」**が出て、没入感が上がりました。  
 モデルと光は同じ「遅れた向き」を基準にしているので、**見た目と光がズレることもありません**。
 
-> 📷 **【ここに画像を入れる】視点を動かした時に懐中電灯が追従するGIF**  
-> 例：`<img width="500" height="300" alt="FlashLight" src="images/FLashLight.gif" />`
+<img width="500" height="300" alt="FLashLight" src="https://github.com/user-attachments/assets/3e3c2904-d838-41ca-b30d-614e4988e755" />
 
 ### Flashlight.cpp
 ```c++
@@ -575,11 +565,11 @@ m_lightDirection.Normalize();
 [↑目次に戻る](#toc)  
 
 ### ③SAN値が明るさによって増減する処理
->**なぜ**  
+>**理由**  
 「暗い場所が怖い」というホラーの感覚を、**ゲームのルールとして体験させたかった**ためです。  
 ただ、画面のピクセルから明るさを読み取る方法は処理が重く扱いも難しいため、別の方法を考えました。
 
->**どのように**  
+>**どうしたか**  
 ・作られたライトはすべて、static な `std::vector<LightObject*>` に**自動で登録**されるようにしました(コンストラクタで追加、デストラクタで削除)。  
 ・プレイヤーの位置での明るさを、各ライトの**距離による減衰 × 角度による減衰 × 色の明るさ × 点滅の明るさ**で計算して合計しています。  
 ・明るさに**2つのしきい値**を設け、「明るい＝回復 / 中間＝変化なし / 暗い＝3秒後から減少」の3段階にしました。
@@ -595,8 +585,7 @@ m_lightDirection.Normalize();
 画面の読み取りを使わず、**CPU側の軽い計算だけで「光の当たり具合」を判定**できるようになりました。  
 ライトを追加しても自動で計算対象になるので、**ステージを作り込んでもSAN値側のコードを変更する必要がありません**。
 
-> 📷 **【ここに画像を入れる】明るい場所と暗い場所を行き来してSAN値が増減するGIF**  
-> 例：`<img width="500" height="300" alt="SAN" src="images/SAN.gif" />`
+<img width="500" height="300" alt="SAN" src="https://github.com/user-attachments/assets/c3bd63e2-f44e-40b0-8b93-1eaf9881f6a6" />
 
 ### LightObject.cpp
 ```c++
@@ -653,10 +642,10 @@ else {
 [↑目次に戻る](#toc)  
 
 ### ④カメラワークに関する処理
->**なぜ**  
+>**理由**  
 鍵取得の演出とゲームオーバーの演出が、それぞれ直接カメラを動かすと、**通常の一人称操作とカメラの取り合いになり、バグの原因になる**ためです。
 
->**どのように**  
+>**どうしたか**  
 ・GameCameraに**演出モード**を用意し、演出中は `SetDirectionView(位置, 注視点)` で外からカメラを指定し、終わったら `EndDirection()` で通常の操作に戻すようにしました。カメラを動かす**入口を1つにまとめています**。  
 ・**鍵取得演出**：「移動 → 止まる → 戻る」をフェーズで管理し、最初と最後がゆっくりになる補間(smoothstep)でなめらかに動かしています。  
 ・**ゲームオーバー演出**：「暗転 → 見回す → 背後で物音 → 振り返る → 何もいない → 前を向く → 静寂 → 脅かし」を**13個の状態を持つステートマシン**で作り、「間(ま)」の長さを秒数で細かく調整できるようにしました。
