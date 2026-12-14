@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="style.css">
+
 # OneRoom
 
 <img width="500" height="300" alt="Title_本番用" src="https://github.com/user-attachments/assets/3f16de00-f7d1-4ea8-836d-fea4c7532baf" />
@@ -456,16 +458,89 @@ flowchart LR
 >明るさの値を1つだけ持ち、それを**光とモデルの両方に渡す**ことで、ズレずに同時に点滅します。  
 >C++とシェーダーの間でデータを受け渡すため、定数バッファの並びと**16バイト境界**を両方で合わせています。
 
-### emissiveLight.fx
-```hlsl
-/** 発光の設定(C++側の構造体と並び・16バイト境界を合わせる) */
-cbuffer EmissiveCb : register(b1)
+### LightObject.h(ライトの種類)
+```c++
+/// ライトの挙動の種類
+enum EnLightType
 {
-    float3 g_emissiveColor;     // 発光色(1.0を超えてよい = HDR)
-    float  g_maskThreshold;     // この輝度以上の部分だけ光らせる
-    float  g_baseBrightness;    // 光らない部分の明るさ
-    float3 g_pad;               // 16バイト境界に合わせるための詰め物
+	enLightType_AlwaysOn,	// 常時点灯
+	enLightType_Flicker,	// 不定期に点滅
+	enLightType_ModelOnly,	// モデルのみ(光は出ない)
 };
+```
+
+### LightObject.cpp(点滅の更新)
+```c++
+void LightObject::UpdateFlicker(float deltaTime)
+{
+	/** 状態の残り時間を減らし、まだ残っていれば何もしない */
+	m_timer -= deltaTime;
+	if (m_timer > 0.0f) {
+		return;
+	}
+
+	switch (m_flickerState) {
+	case enFlickerState_Stable:
+		/** 安定時間が終わった → チカチカ開始(最初は消灯から) */
+		m_flickerState = enFlickerState_Burst;
+		m_burstCount = RandomRangeInt(BURST_COUNT_MIN, BURST_COUNT_MAX);
+		m_burstOn = false;
+		m_intensity = RandomRange(BURST_START_INTENSITY_MIN, BURST_START_INTENSITY_MAX);
+		m_timer = RandomRange(BURST_START_TIME_MIN, BURST_START_TIME_MAX);
+		break;
+
+	case enFlickerState_Burst:
+		m_burstCount--;
+		if (m_burstCount <= 0) {
+			/** チカチカが終わった → 安定状態に戻す */
+			m_flickerState = enFlickerState_Stable;
+			m_intensity = INTENSITY_FULL;
+			m_timer = RandomRange(m_stableMin, m_stableMax);
+		}
+		else {
+			/** 点灯と消灯を反転。明るさと時間は毎回ランダム */
+			m_burstOn = !m_burstOn;
+			m_intensity = m_burstOn
+				? RandomRange(BURST_ON_INTENSITY_MIN, BURST_ON_INTENSITY_MAX)
+				: RandomRange(BURST_OFF_INTENSITY_MIN, BURST_OFF_INTENSITY_MAX);
+			m_timer = RandomRange(BURST_TIME_MIN, BURST_TIME_MAX);
+		}
+		break;
+	}
+}
+```
+
+### LightObject.cpp(モデルの発光へ反映)
+```c++
+void LightObject::UpdateEmissive()
+{
+	/** 発光色 = ライトの色 × 明るさ倍率(2乗でカーブ補正) × 発光の強さ
+	 *  消灯時はカーブでほぼ真っ暗になるので、モデルも点滅して見える */
+	const float intensity = s_isAllLightsOff ? 0.0f : powf(m_intensity, EMISSIVE_INTENSITY_POW);
+	m_emissiveData.emissiveColor = m_color;
+	m_emissiveData.emissiveColor *= intensity * EMISSIVE_POWER;
+	m_emissiveData.maskThreshold = EMISSIVE_MASK_THRESHOLD;
+	m_emissiveData.baseBrightness = EMISSIVE_BASE_BRIGHTNESS;
+}
+```
+
+### emissiveLight.fx(ピクセルシェーダー)
+```hlsl
+float4 PSMain(SPSIn psIn) : SV_Target0
+{
+    float4 albedo = g_albedo.Sample(g_sampler, psIn.uv);
+
+    /** 光らせる部分のマスク。しきい値が0以下ならモデル全体を光らせる */
+    float mask = 1.0f;
+    if (g_maskThreshold > 0.0f) {
+        float luminance = dot(albedo.rgb, LUMINANCE_WEIGHT);
+        mask = smoothstep(g_maskThreshold - MASK_SOFTNESS, g_maskThreshold + MASK_SOFTNESS, luminance);
+    }
+
+    /** ライティングなし:アルベド × (土台の明るさ + 発光色 × マスク) */
+    float3 color = albedo.rgb * (g_baseBrightness + g_emissiveColor * mask);
+    return float4(color, albedo.a);
+}
 ```
 
 [↑目次に戻る](#toc)  
@@ -506,27 +581,35 @@ cbuffer EmissiveCb : register(b1)
 
 ### Flashlight.cpp
 ```c++
-/** 手持ちの遅れ:前方向ベクトルを丸ごと補間するので、
- *  左右(ヨー)も上下(ピッチ)も同時に追従する */
-float t = min(FOLLOW_SPEED * g_gameTime->GetFrameDeltaTime(), 1.0f);
-m_smoothedForward.Lerp(t, m_smoothedForward, camForward);
-m_smoothedForward.Normalize();
+void Flashlight::UpdateTransform()
+{
+	/* ...(中略:カメラの位置・向きを取得)... */
 
-/** 追従した前方向から、右・上ベクトルを作る */
-Vector3 right;
-right.Cross(Vector3::AxisY, m_smoothedForward);
-if (right.Length() < POLE_THRESHOLD) {
-	/** ほぼ真上・真下を向いたときは、カメラの右を代わりに使う */
-	right = camRight;
+	/** 手持ちの遅れ:前方向ベクトルを丸ごと補間するので、
+	 *  左右(ヨー)も上下(ピッチ)も同時に追従する */
+	float t = min(FOLLOW_SPEED * g_gameTime->GetFrameDeltaTime(), 1.0f);
+	m_smoothedForward.Lerp(t, m_smoothedForward, camForward);
+	m_smoothedForward.Normalize();
+
+	/** 追従した前方向から、右ベクトルを作る */
+	Vector3 right;
+	right.Cross(Vector3::AxisY, m_smoothedForward);
+	if (right.Length() < POLE_THRESHOLD) {
+		/** ほぼ真上・真下を向いたときは、カメラの右を代わりに使う */
+		right = camRight;
+	}
+	right.Normalize();
+
+	/* ...(中略:右・上・前ベクトルからモデルの回転を作り、モデルへ反映)... */
+
+	/** 光の出口はモデル先端 */
+	m_lightPosition = modelPos + m_smoothedForward * MUZZLE_DISTANCE;
+
+	/** 狙いは追従した前方向の先 → 右手から出た光が画面中央に収束する */
+	Vector3 aimPoint = camPos + m_smoothedForward * AIM_DISTANCE;
+	m_lightDirection = aimPoint - m_lightPosition;
+	m_lightDirection.Normalize();
 }
-
-/** 光の出口はモデル先端 */
-m_lightPosition = modelPos + m_smoothedForward * MUZZLE_DISTANCE;
-
-/** 狙いはカメラ前方の注視点 → 右手から出た光が画面中央に収束する */
-Vector3 aimPoint = camPos + m_smoothedForward * AIM_DISTANCE;
-m_lightDirection = aimPoint - m_lightPosition;
-m_lightDirection.Normalize();
 ```
 
 [↑目次に戻る](#toc)  
@@ -570,20 +653,53 @@ flowchart LR
 
 >1つのライトの明るさの計算は、距離・角度による減衰を組み合わせていて図だけでは伝わりにくいため、プログラムも載せています。
 
-### LightObject.cpp
+### LightObject.cpp(ライトの自動登録)
+```c++
+LightObject::LightObject()
+{
+	/** SAN値計算のために、全ライトのリストへ登録する */
+	s_lights.push_back(this);
+}
+
+LightObject::~LightObject()
+{
+	/** リストから外す */
+	s_lights.erase(std::remove(s_lights.begin(), s_lights.end(), this), s_lights.end());
+	/* ...(中略:スポットライトの色を消す)... */
+}
+```
+
+### LightObject.cpp(明るさの計算)
 ```c++
 float LightObject::GetBrightnessAt(const Vector3& position) const
 {
+	/* ...(中略:ライトが無効・範囲外のときは 0 を返す)... */
+
 	/** 色を輝度に変換して、点滅の明るさ倍率を掛ける */
 	const float luminance = 0.299f * m_color.x + 0.587f * m_color.y + 0.114f * m_color.z;
 	const float baseBrightness = luminance * m_intensity;
 
-	/** 距離による減衰 */
+	Vector3 toPos = position - m_position;
+	const float dist = toPos.Length();
+
+	/** 距離による減衰。遠いほど暗くなる */
 	const float rangeAffect = powf(1.0f - dist / m_range, SAN_RANGE_POW);
 
-	/** 角度による減衰(判定は描画の円錐より広めにとる) */
+	/** ライトの向きと、ライト→プレイヤーの向きの角度を求める */
+	toPos.Normalize();
+	const float cosA = max(-1.0f, min(1.0f, m_direction.Dot(toPos)));
+	const float angle = acosf(cosA);
+
+	/** 判定の円錐は、描画より広め(1.5倍)にとる */
+	const float spotRad = min(
+		Math::DegToRad(max(m_angle, MIN_SPOT_ANGLE_DEG)) * SAN_BRIGHTNESS_ANGLE_SCALE,
+		PI_VALUE);
+	/* ...(中略:angle が spotRad 以上なら 0 を返す)... */
+
+	/** 角度による減衰。角度が大きいほど暗くなる */
 	const float angleAffect = powf(1.0f - (1.0f - SAN_BRIGHTNESS_EDGE_RATIO) * (angle / spotRad), SAN_ANGLE_POW);
 
+	/** 距離減衰と角度減衰を掛けて、明るさを求める */
 	return baseBrightness * rangeAffect * angleAffect;
 }
 
@@ -626,6 +742,27 @@ flowchart LR
 >演出中は通常の操作を受け付けず、演出が終わったら `EndDirection()` で操作を戻します。  
 >カメラを直接動かすのは GameCamera だけなので、**取り合いが起きません**。
 
+### GameCamera.h
+```c++
+class GameCamera : public IGameObject
+{
+public:
+	/* ...(中略)... */
+
+	/** 演出用: 指定した位置と注視点にカメラを置く(演出中は毎フレーム呼ぶ) */
+	void SetDirectionView(const Vector3& pos, const Vector3& target);
+
+	/** 演出を終えて、通常のカメラに戻す */
+	void EndDirection() { m_isDirection = false; }
+
+private:
+	/* ...(中略)... */
+
+	/** 演出中かどうか */
+	bool m_isDirection = false;
+};
+```
+
 ### 鍵取得演出のカメラの動き
 ```mermaid
 flowchart LR
@@ -653,5 +790,3 @@ flowchart TB
 >状態ごとに待ち時間を定数で持っているので、「振り返るまでの間をもう0.5秒長く」といった調整は**数字を1つ変えるだけ**で済みます。
 
 [↑目次に戻る](#toc)
-
-<link rel="stylesheet" href="style.css">
