@@ -235,8 +235,7 @@ VolumeAdjustment.cpp / .h
 [↑目次に戻る](#toc)  
 
 # 操作説明
-> 📷 **【ここに画像を入れる】操作説明の画像(コントローラーの図など)**  
-> 例：`<img width="500" height="300" alt="操作説明" src="images/操作説明.png" />`
+><img width="1672" height="941" alt="操作説明" src="https://github.com/user-attachments/assets/e19d2872-82dc-41da-a25e-817825f5bfb0" />
 
 | ボタン | 操作 |
 | --- | --- |
@@ -303,13 +302,14 @@ SAN値は次のルールで増減します。
 
 <img width="500" height="300" alt="SkipGameOver" src="https://github.com/user-attachments/assets/f2e8867e-79a0-4ed1-8554-0ae2194e5deb" />
 
-### GameOverDirector.cpp
-```c++
-/** スキップに必要なBボタンの長押し時間(秒) */
-constexpr float SKIP_HOLD_TIME = 5.0f;
-
-/** 押している時間に応じて、ゲージの溜まり具合(0～1)をシェーダーへ渡す */
-m_gaugeData.fill = (std::min)(m_skipHoldTimer / SKIP_HOLD_TIME, 1.0f);
+### スキップの流れ
+```mermaid
+flowchart LR
+    A["ゲームオーバー演出 開始"] --> B{"Bボタンを<br/>押している？"}
+    B -- "押している" --> C["緑のゲージが溜まる<br/>(5秒で満タン)"]
+    B -- "離した" --> D["ゲージが0に戻る<br/>演出はそのまま続く"]
+    C -- "5秒押し続けた" --> E["演出をスキップ<br/>→ ゲームオーバー画面へ"]
+    D --> B
 ```
 
 [↑目次に戻る](#toc)  
@@ -328,29 +328,22 @@ m_gaugeData.fill = (std::min)(m_skipHoldTimer / SKIP_HOLD_TIME, 1.0f);
 
 <img width="500" height="300" alt="SAN_Green" src="https://github.com/user-attachments/assets/fbc25785-27c7-4c09-a75d-827f2a5042c1" /> <img width="500" height="300" alt="SAN_White" src="https://github.com/user-attachments/assets/d9ebc8cf-b173-4a16-ac55-2dabaffe748d" /> <img width="500" height="300" alt="SAN_Red" src="https://github.com/user-attachments/assets/4c7064b0-0e96-435c-a6f1-22eeef5709e2" />
 
-### SANCalculation.cpp
-```c++
-Vector4 SANCalculation::GetSANColor() const
-{
-	if (m_sanValue >= 50.0f) {
-		/** 100→50: 緑→白 */
-		return LerpColor(COLOR_GREEN, COLOR_WHITE, (SAN_VALUE_MAX - m_sanValue) / 50.0f);
-	}
-	/** 50→0: 白→赤 */
-	return LerpColor(COLOR_WHITE, COLOR_RED, (50.0f - m_sanValue) / 50.0f);
-}
+### SAN値と演出の対応
+```mermaid
+flowchart LR
+    S100["SAN 100<br/>文字：緑"] --> S60["SAN 60<br/>文字：薄い緑"] --> S50["SAN 50<br/>文字：白"] --> S0["SAN 0<br/>文字：赤"]
+    style S100 fill:#2ecc40,color:#000
+    style S60 fill:#9be7a0,color:#000
+    style S50 fill:#ffffff,color:#000
+    style S0 fill:#ff3333,color:#fff
 ```
 
-### SANRedEffect.cpp
-```c++
-/** 低SANのときほど、早く脈打たせる(速さを位相に積算する) */
-const float speed = PULSE_SPEED_MIN + (PULSE_SPEED_MAX - PULSE_SPEED_MIN) * rate;
-m_pulsePhase += speed * deltaTime;
-
-/** 心臓の速さ(rate)に応じてピッチを変える */
-const float pitch = HEART_PITCH_MIN + (HEART_PITCH_MAX - HEART_PITCH_MIN) * rate;
-m_heartSound->SetFrequencyRatio(pitch);
-```
+| SAN値 | 文字の色 | 画面の赤み | 心臓の音 |
+| :---: | :---: | :---: | :---: |
+| 100 ～ 61 | 緑 → 白に近づく | なし | なし |
+| 60 ～ 51 | 白に近い緑 | 出始める | 鳴り始める |
+| 50 ～ 1 | 白 → 赤に近づく | 低いほど**濃く・速く脈打つ** | 低いほど**速い鼓動** |
+| 0 | 赤 | 最大 | 最速 → ゲームオーバー |
 
 [↑目次に戻る](#toc)  
 
@@ -366,25 +359,14 @@ Effekseerで作ったチェックマークのエフェクトを、プレイヤ�
 
 <img width="500" height="500" alt="CanActionEffect" src="https://github.com/user-attachments/assets/235fbcc8-da99-4b9b-8282-e2cc92631c02" />
 
-### CanActionEffect.cpp
-```c++
-void CanActionEffect::UpdateVisibility(const Vector3& effectPos, const Vector3& playerPos, const Vector3& scale)
-{
-	/** 高さは無視して距離を測る */
-	Vector3 diff = playerPos - effectPos;
-	diff.y = 0.0f;
-	const bool inRange = diff.Length() <= SHOW_DISTANCE;
-
-	/** 範囲内で、カメラとの間に壁がないときだけ表示 */
-	if (inRange && !IsBlockedByWall(g_camera3D->GetPosition(), effectPos))
-	{
-		Show(effectPos, scale);
-	}
-	else
-	{
-		Hide();
-	}
-}
+### エフェクトを表示するかどうかの判定(毎フレーム)
+```mermaid
+flowchart LR
+    A["プレイヤーとオブジェクトの<br/>距離を測る"] --> B{"一定距離<br/>以内？"}
+    B -- "いいえ" --> H["表示しない"]
+    B -- "はい" --> C{"カメラからオブジェクトへ<br/>レイを飛ばす<br/>途中に壁がある？"}
+    C -- "ある" --> H
+    C -- "ない" --> S["エフェクトを表示"]
 ```
 
 [↑目次に戻る](#toc)  
@@ -432,7 +414,6 @@ void CanActionEffect::UpdateVisibility(const Vector3& effectPos, const Vector3& 
 >**どう改善されたか**  
 「謎を解いた → 鍵が出た」という流れがひと目で伝わり、**次にどこへ行けばいいか迷わなくなりました**。
 
-> 📷 **【ここに画像を入れる】鍵取得時のカメラワークのGIF**  
 <img width="500" height="300" alt="Camera_Work" src="https://github.com/user-attachments/assets/e7292a09-f154-4d0f-b091-858d301b6c38" />
 
 [↑目次に戻る](#toc)  
@@ -457,54 +438,26 @@ void CanActionEffect::UpdateVisibility(const Vector3& effectPos, const Vector3& 
 > 例：`<img width="500" height="300" alt="Light_Flash_2" src="images/Light_Flash_2.gif" />`  
 > 💡 可能であれば「発光シェーダー無し(モデルが光らない)」と「発光シェーダー有り」の**変更前・変更後**を並べると説得力が上がります
 
-### LightObject.cpp
-```c++
-void LightObject::UpdateFlicker(float deltaTime)
-{
-	/** 点滅の状態の残り時間を減らす */
-	m_timer -= deltaTime;
-	if (m_timer > 0.0f) {
-		return;
-	}
-
-	switch (m_flickerState) {
-	case enFlickerState_Stable:
-		/** 安定時間が終わった → チカチカ開始 */
-		m_flickerState = enFlickerState_Burst;
-		m_burstCount = RandomRangeInt(BURST_COUNT_MIN, BURST_COUNT_MAX);
-		m_burstOn = false;
-		m_intensity = RandomRange(BURST_START_INTENSITY_MIN, BURST_START_INTENSITY_MAX);
-		m_timer = RandomRange(BURST_START_TIME_MIN, BURST_START_TIME_MAX);
-		break;
-
-	case enFlickerState_Burst:
-		m_burstCount--;
-		if (m_burstCount <= 0) {
-			/** チカチカが終わった → 安定状態に戻す */
-			m_flickerState = enFlickerState_Stable;
-			m_intensity = INTENSITY_FULL;
-			m_timer = RandomRange(m_stableMin, m_stableMax);
-		}
-		else {
-			/** 点灯と消灯を交互に繰り返し、明るさと時間は毎回ランダム */
-			m_burstOn = !m_burstOn;
-			m_intensity = m_burstOn
-				? RandomRange(BURST_ON_INTENSITY_MIN, BURST_ON_INTENSITY_MAX)
-				: RandomRange(BURST_OFF_INTENSITY_MIN, BURST_OFF_INTENSITY_MAX);
-			m_timer = RandomRange(BURST_TIME_MIN, BURST_TIME_MAX);
-		}
-		break;
-	}
-}
-
-void LightObject::UpdateEmissive()
-{
-	/** 明るさの値を2乗して渡すことで、暗い瞬間はモデルがしっかり消え、チカチカが目立つ */
-	const float intensity = s_isAllLightsOff ? 0.0f : powf(m_intensity, EMISSIVE_INTENSITY_POW);
-	m_emissiveData.emissiveColor = m_color;
-	m_emissiveData.emissiveColor *= intensity * EMISSIVE_POWER;
-}
+### 点滅の仕組み(ステートマシン)
+```mermaid
+stateDiagram-v2
+    direction LR
+    Stable: 安定して点灯<br/>(1.5～6秒 ランダム)
+    Burst: チカチカ<br/>(3～8回 ランダム)
+    Stable --> Burst: 時間切れ
+    Burst --> Burst: 点灯⇔消灯を反転<br/>明るさ・時間は毎回ランダム
+    Burst --> Stable: 回数を使い切った
 ```
+
+### 光とモデルの点滅を同期させる仕組み
+```mermaid
+flowchart LR
+    I["明るさの値<br/>(0.0 ～ 1.0)<br/>※1つだけ持つ"] --> L["スポットライト<br/>床や壁を照らす光"]
+    I -- "2乗して暗い瞬間を強調" --> E["発光シェーダー<br/>蛍光灯モデル自体の光"]
+```
+
+>明るさの値を1つだけ持ち、それを**光とモデルの両方に渡す**ことで、ズレずに同時に点滅します。  
+>C++とシェーダーの間でデータを受け渡すため、定数バッファの並びと**16バイト境界**を両方で合わせています。
 
 ### emissiveLight.fx
 ```hlsl
@@ -536,6 +489,23 @@ cbuffer EmissiveCb : register(b1)
 モデルと光は同じ「遅れた向き」を基準にしているので、**見た目と光がズレることもありません**。
 
 <img width="500" height="300" alt="FLashLight" src="https://github.com/user-attachments/assets/3e3c2904-d838-41ca-b30d-614e4988e755" />
+
+### 光を画面中央に集める仕組み(上から見た図)
+```
+                    ● 注視点(カメラの前方400)
+                   ╱│
+                  ╱ │
+           光の向き  │ カメラの正面
+                ╱   │
+               ╱    │
+    懐中電灯 ■      │
+    (右手の位置)     │
+                    ◎ カメラ(プレイヤーの目)
+```
+>光をそのまま「カメラの正面と同じ向き」に出すと、右手の位置からまっすぐ進むので**画面の右側**を照らしてしまいます。  
+>そこで、光の向きを**「懐中電灯の先端 → 注視点」**にすることで、画面の中央を照らすようにしました。
+
+>ベクトルの計算が中心で文章だけでは伝わりにくいため、ここはプログラムも載せています。
 
 ### Flashlight.cpp
 ```c++
@@ -587,6 +557,22 @@ m_lightDirection.Normalize();
 
 <img width="500" height="300" alt="SAN" src="https://github.com/user-attachments/assets/c3bd63e2-f44e-40b0-8b93-1eaf9881f6a6" />
 
+### 明るさを計算する流れ
+```mermaid
+flowchart LR
+    subgraph 登録
+        L1["ライトA"] & L2["ライトB"] & L3["ライトC"] -- "生成時に自動登録" --> V[("全ライトの<br/>リスト")]
+    end
+    V --> C["プレイヤー位置での<br/>明るさを1つずつ計算"]
+    C --> S["合計した明るさ"]
+    S --> J{"明るさは？"}
+    J -- "明るい" --> R["SAN値 回復"]
+    J -- "中間" --> N["変化なし"]
+    J -- "暗い" --> T["3秒経ったら<br/>SAN値 減少"]
+```
+
+>1つのライトの明るさの計算は、距離・角度による減衰を組み合わせていて図だけでは伝わりにくいため、プログラムも載せています。
+
 ### LightObject.cpp
 ```c++
 float LightObject::GetBrightnessAt(const Vector3& position) const
@@ -615,30 +601,6 @@ float LightObject::CalculateBrightnessAt(const Vector3& position)
 }
 ```
 
-### SANCalculation.cpp
-```c++
-/** 明るさをなめらかにする(点滅ライトで回復/減少が細かく切り替わらないようにする) */
-const float t = min(BRIGHTNESS_SMOOTH_SPEED * deltaTime, 1.0f);
-m_smoothedBrightness += (rawBrightness - m_smoothedBrightness) * t;
-
-if (m_smoothedBrightness >= LIGHT_BRIGHT_THRESHOLD) {
-	/** 明るい場所: 回復 */
-	m_darkTimer = 0.0f;
-	m_sanValue += LIGHT_RECOVER_PER_SEC * deltaTime;
-}
-else if (m_smoothedBrightness <= LIGHT_DARK_THRESHOLD) {
-	/** 暗い場所: 猶予時間を過ぎてから減少 */
-	m_darkTimer += deltaTime;
-	if (m_darkTimer >= DARK_GRACE_TIME) {
-		m_sanValue -= DARK_DAMAGE_PER_SEC * deltaTime;
-	}
-}
-else {
-	/** 中間の明るさ: 変化なし */
-	m_darkTimer = 0.0f;
-}
-```
-
 [↑目次に戻る](#toc)  
 
 ### ④カメラワークに関する処理
@@ -658,44 +620,43 @@ else {
 > 例：`<img width="500" height="300" alt="GameOverDirection" src="images/GameOverDirection.gif" />`  
 > ※脅かしの顔が映る部分は、見る人への配慮として入れないか、ぼかしを入れるのがおすすめです
 
-### GameCamera.h
-```c++
-/** 演出用: 指定した位置と注視点にカメラを置く(演出中は毎フレーム呼ぶ) */
-void SetDirectionView(const Vector3& pos, const Vector3& target);
+### カメラを動かす入口を1つにまとめた設計
+```mermaid
+flowchart LR
+    P["プレイヤーの操作<br/>(右スティック)"] -- "通常時" --> G["GameCamera"]
+    K["鍵取得演出<br/>KeyGetDirector"] -- "演出中だけ<br/>SetDirectionView()" --> G
+    O["ゲームオーバー演出<br/>GameOverDirector"] -- "演出中だけ<br/>SetDirectionView()" --> G
+    G --> C["実際のカメラ"]
+```
+>演出中は通常の操作を受け付けず、演出が終わったら `EndDirection()` で操作を戻します。  
+>カメラを直接動かすのは GameCamera だけなので、**取り合いが起きません**。
 
-/** 演出を終えて、通常のカメラに戻す */
-void EndDirection() { m_isDirection = false; }
+### 鍵取得演出のカメラの動き
+```mermaid
+flowchart LR
+    A["謎を解く"] --> B["鍵の場所へ移動<br/>(最初と最後はゆっくり)"] --> C["鍵を映して止まる<br/>鍵が出現・SE"] --> D["元の視点へ戻る<br/>(最初と最後はゆっくり)"] --> E["操作を戻す"]
 ```
 
-### KeyGetDirector.cpp
-```c++
-Vector3 KeyGetDirector::Blend(const Vector3& a, const Vector3& b, float t)
-{
-	/** 最初と最後がゆっくりになる補間 */
-	t = t * t * (3.0f - 2.0f * t);
-	return a + (b - a) * t;
-}
+### ゲームオーバー演出の流れ(ステートマシン)
+```mermaid
+flowchart TB
+    subgraph S1["① 導入"]
+        direction LR
+        A["暗転"] --> B["初期位置へ戻す"] --> C["明転"] --> D["暗闇で待つ"]
+    end
+    subgraph S2["② 緊張を高める"]
+        direction LR
+        E["懐中電灯を点けて<br/>見回す"] --> F["背後で物音"] --> G["ゆっくり振り返る"] --> H["何もいない…"] --> I["前を向く"]
+    end
+    subgraph S3["③ 脅かし"]
+        direction LR
+        J["静寂"] --> K["脅かし"] --> L["ブラックアウト"] --> M["終了"]
+    end
+    S1 --> S2 --> S3
+    X(["どの状態でも<br/>Bボタン5秒長押し"]) -. "スキップしてブラックアウトへ" .-> L
 ```
+>状態ごとに待ち時間を定数で持っているので、「振り返るまでの間をもう0.5秒長く」といった調整は**数字を1つ変えるだけ**で済みます。
 
-### GameOverDirector.h
-```c++
-/** 演出の状態 */
-enum class EnState
-{
-	enState_FadeOut,		// 暗転
-	enState_Reset,			// 初期位置へ戻す(黒い画面のまま)
-	enState_FadeIn,			// 明転
-	enState_Dark,			// 暗闇で少し待つ
-	enState_LookAround,		// 懐中電灯を点けて、見回す
-	enState_BehindSound,	// 背後の音
-	enState_TurnBehind,		// ゆっくり振り返る
-	enState_BehindHold,		// 後ろには何もいない
-	enState_TurnFront,		// 前を向く
-	enState_Silence,		// 静寂
-	enState_Jumpscare,		// 顔が出てくる
-	enState_Blackout,		// 一瞬でブラックアウト
-	enState_Finished,		// 終了
-};
-```
+[↑目次に戻る](#toc)
 
-[↑目次に戻る](#toc)  
+<link rel="stylesheet" href="style.css">
