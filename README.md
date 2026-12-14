@@ -356,7 +356,7 @@ Effekseerで作ったチェックマークのエフェクトを、プレイヤ�
 >**どう改善されたか**  
 壁越しにエフェクトが透けて見える違和感が無くなり、**近づくと自然に気づける誘導**になりました。
 
-<img width="500" height="500" alt="CanActionEffect" src="https://github.com/user-attachments/assets/235fbcc8-da99-4b9b-8282-e2cc92631c02" />
+<img width="500" height="300" alt="CanActionEffect" src="https://github.com/user-attachments/assets/235fbcc8-da99-4b9b-8282-e2cc92631c02" />
 
 ### エフェクトを表示するかどうかの判定(毎フレーム)
 ```mermaid
