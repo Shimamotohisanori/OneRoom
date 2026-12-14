@@ -17,8 +17,8 @@ namespace
 	constexpr float INTERVAL_MAX_NEAR = 1.0f;
 
 	/** 低SANほど音量・ピッチも少し上げる(不要なら1.0固定でOK) */
-	//constexpr float VOLUME_SCALE_MIN = 0.4f;
-	//constexpr float VOLUME_SCALE_MAX = 1.0f;
+	constexpr float VOLUME_SCALE_MIN = 0.0f;
+	constexpr float VOLUME_SCALE_MAX = 1.0f;
 
 	float Lerp(float a, float b, float t) { return a + (b - a) * t; }
 }
@@ -96,7 +96,8 @@ void SANWhiteNoise::Update()
 	m_noiseSound = sound->PlayingSE(enWhiteNoiseSE, false);
 	if (m_noiseSound != nullptr)
 	{
-		m_noiseSound->SetVolume(Lerp(1.0f, 1.0f, rate));
+		/** SE音量の設定を土台にして、SANに応じた倍率を掛ける */
+		m_noiseSound->SetVolume(sound->GetSEVolume() * Lerp(VOLUME_SCALE_MIN, VOLUME_SCALE_MAX, rate));
 	}
 
 	/** タイマーをリセットして、次の間隔をその時のSAN値で決め直す */

@@ -47,7 +47,10 @@ Paper::Paper()
 
 Paper::~Paper()
 {
-	DeleteGO(m_interactSE);
+	if (m_interactSE != nullptr)
+	{
+		DeleteGO(m_interactSE);
+	}
 }
 
 bool Paper::Start()

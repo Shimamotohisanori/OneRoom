@@ -305,6 +305,7 @@
     <ClInclude Include="Key\KeyGetDirection\KeyGetDirector.h" />
     <ClInclude Include="Key\KeyItem\KeyItem.h" />
     <ClInclude Include="Key\KeyUI\KeyUI.h" />
+    <ClInclude Include="resource.h" />
     <ClInclude Include="SAN\SANCalculation.h" />
     <ClInclude Include="SAN\SANRedEffect.h" />
     <ClInclude Include="SAN\SANUI.h" />
@@ -335,6 +336,12 @@
     <ClInclude Include="system\system.h" />
     <ClInclude Include="Transform\Transform.h" />
     <ClInclude Include="VolumeAdjustment\VolumeAdjustment.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resource.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="GameIcon.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

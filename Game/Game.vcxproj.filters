@@ -428,5 +428,12 @@
     <ClInclude Include="GaugeSpriteRender\GaugeSpriteRender.h">
       <Filter>GaugeSpriteRender</Filter>
     </ClInclude>
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resource.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="GameIcon.ico" />
   </ItemGroup>
 </Project>
