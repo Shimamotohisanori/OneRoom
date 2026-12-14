@@ -267,8 +267,7 @@ VolumeAdjustment.cpp / .h
 | 受話器の部屋 | 複数の受話器の中から、正解の1つを探す |
 | プレートの部屋 | 段ボールを運んでスイッチ(プレート)を押す |
 
-> 📷 **【ここに画像を入れる】ゲーム画面全体のスクリーンショット(SAN値100の状態)**  
-> 例：`<img width="500" height="300" alt="ゲーム画面" src="images/SAN_Green.png" />`
+><img width="500" height="300" alt="MAXSAN" src="https://github.com/user-attachments/assets/64547006-7900-451f-a371-8dfe83e90cab" />
 
 [↑目次に戻る](#toc)  
 
