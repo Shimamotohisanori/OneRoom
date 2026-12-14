@@ -615,9 +615,7 @@ float LightObject::CalculateBrightnessAt(const Vector3& position)
 カメラを動かす処理がGameCameraの入口にまとまったので、**新しい演出を追加しても通常の操作を壊さない**設計になりました。  
 また、状態ごとに処理を分けたことで、「振り返るまでの間をもう0.5秒長く」といった**演出の調整がしやすく**なりました。
 
-> 📷 **【ここに画像を入れる】ゲームオーバー演出のGIF(見回す → 振り返る の部分)**  
-> 例：`<img width="500" height="300" alt="GameOverDirection" src="images/GameOverDirection.gif" />`  
-> ※脅かしの顔が映る部分は、見る人への配慮として入れないか、ぼかしを入れるのがおすすめです
+><img width="500" height="300" alt="GameOver_FirstScene" src="https://github.com/user-attachments/assets/dc5ba41b-0df1-4993-b53d-9530ed53852a" />
 
 ### カメラを動かす入口を1つにまとめた設計
 ```mermaid
