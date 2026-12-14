@@ -54,5 +54,11 @@ private:
 	/** 演出前のカメラ(戻り先) */
 	Vector3 m_startPos;
 	Vector3 m_startTarget;
+
+	/** 演出前に懐中電灯が点いていたか(終了時に戻す) */
+	bool m_wasLightOn = false;
+
+	/** 演出のために懐中電灯を操作したか(終了時に戻すかの判定) */
+	bool m_isLightControlled = false;
 };
 

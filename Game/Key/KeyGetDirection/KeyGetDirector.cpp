@@ -31,7 +31,19 @@ void KeyGetDirector::Play(const KeyGetDirection& direction)
 	m_startPos = g_camera3D->GetPosition();
 	m_startTarget = g_camera3D->GetTarget();
 
+	/** 移動・視点に加えて、A/B/Y/ポーズも禁止する(Yで消されないようにする) */
 	m_player->SetInputEnabled(false);
+	m_player->SetActionLocked(true);
+
+	/** 懐中電灯を点ける。段ボールを持っている間は、ライトを使えない仕様なので触らない */
+	m_isLightControlled = false;
+	if (!m_player->GetIsHoldingDanBall())
+	{
+		m_wasLightOn = m_player->IsLightOn();
+		m_player->SetLightOn(true);
+		m_isLightControlled = true;
+	}
+
 	m_phase = EnPhase::MoveIn;
 	m_timer = 0.0f;
 }
@@ -88,7 +100,14 @@ void KeyGetDirector::Update()
 		if (t >= 1.0f)
 		{
 			m_camera->EndDirection();
+			m_player->SetActionLocked(false);
 			m_player->SetInputEnabled(true);
+
+			/** 演出前の懐中電灯の状態に戻す */
+			if (m_isLightControlled)
+			{
+				m_player->SetLightOn(m_wasLightOn);
+			}
 			m_phase = EnPhase::Idle;
 		}
 		break;
