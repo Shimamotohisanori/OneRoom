@@ -12,8 +12,7 @@ GithubのURL
 https://github.com/Shimamotohisanori/OneRoom
 
 YoutubeのURL  
-https://www.youtube.com/@%E5%B3%B6%E6%9C%AC%E5%AD%A6%E5%85%B8  
-<!-- プレイ動画を公開したら、動画のURLに差し替える -->
+https://www.youtube.com/watch?v=IGY5SQdr0aE
 
 # 目次
 <a id="toc"></a>
