@@ -98,7 +98,7 @@ void PlayerController::UpdateInput()
 	m_moveInput.Set(g_pad[0]->GetLStickXF(), Y_AXIS_INPUT, g_pad[0]->GetLStickYF());
 
 	/** 走るボタン */
-	m_isRunButtonPressed = g_pad[0]->IsPress(enButtonRB1);
+	m_isRunButtonPressed = g_pad[0]->IsPress(enButtonRB2);
 
 	/** 見ている方向と前進する方向の元になる角度が
 	  * PlayerControllerで管理する */
