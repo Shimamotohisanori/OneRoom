@@ -16,6 +16,9 @@ namespace
 	/** ゲームクリア画面の縦幅 */
 	constexpr float GAMECLEAR_HEIGHT = 1080.0f;
 
+	/** リトライ時のSEの長さ(秒) */
+	constexpr float RETRY_SE_WAIT = 1.5f;
+
 	/** リトライ文字の位置 */
 	const Vector3 RETRY_FONT_POSITION = { -100.0f, 0.0f, 0.0f };
 
@@ -37,15 +40,6 @@ GameClear::GameClear()
 
 GameClear::~GameClear()
 {
-	if (m_selectionSE != nullptr)
-	{
-		DeleteGO(m_selectionSE);
-	}
-
-	if (m_retrySE != nullptr)
-	{
-		DeleteGO(m_retrySE);
-	}
 }
 
 bool GameClear::Start()
@@ -137,7 +131,7 @@ void GameClear::HandleInput()
 		m_clearBGM = nullptr;
 
 		SoundManager* sound = FindGO<SoundManager>("soundManager");
-		m_retrySE = sound->PlayingSE(enStartGame, false);
+		sound->PlayingSE(enStartGame, false);
 
 		/** リトライが決定されたことを示すフラグを立てる */
 		m_isRetrying = true;
@@ -181,7 +175,7 @@ void GameClear::HandleSelection()
 		m_selectedFontIndex--;
 
 		SoundManager* sound = FindGO<SoundManager>("soundManager");
-		m_selectionSE = sound->PlayingSE(enOutGameSelect, false);
+		sound->PlayingSE(enOutGameSelect, false);
 
 		if (m_selectedFontIndex < enGameClearRetry)
 		{
@@ -194,7 +188,7 @@ void GameClear::HandleSelection()
 		m_selectedFontIndex++;
 
 		SoundManager* sound = FindGO<SoundManager>("soundManager");
-		m_selectionSE = sound->PlayingSE(enOutGameSelect, false);
+		sound->PlayingSE(enOutGameSelect, false);
 
 		if (m_selectedFontIndex >= enGameClearMenuNum)
 		{
@@ -205,10 +199,9 @@ void GameClear::HandleSelection()
 
 void GameClear::UpdateRetryWait()
 {
-	if (m_retrySE != nullptr && m_retrySE->IsPlaying())
-	{
-		return;
-	}
+	/** リトライが決定され、SEの再生終了を待つ */
+	m_retryWaitTimer += g_gameTime->GetFrameDeltaTime();
+	if (m_retryWaitTimer < RETRY_SE_WAIT) { return; }
 
 	/** すでに暗転が始まっていたら、何もしない(毎フレーム呼ばれるため) */
 	Fade* fade = FindGO<Fade>("Fade");

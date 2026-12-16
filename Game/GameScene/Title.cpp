@@ -40,6 +40,8 @@ namespace
 	/** 次の状態として「かなり暗い」が選ばれる確率(0.0〜1.0) */
 	constexpr float DARK_PROBABILITY = 0.3f;
 
+	/** GameStartSE.wav の長さ(秒) */
+	constexpr float START_SE_WAIT = 1.5f;
 
 	/** スタート文字の位置 */
 	const Vector3 START_FONT_POSITION = { -150.0f, 0.0f, 0.0f };
@@ -58,15 +60,6 @@ Title::Title()
 
 Title::~Title()
 {
-	if (m_selectionSE != nullptr)
-	{
-		DeleteGO(m_selectionSE);
-	}
-
-	if (m_startSE != nullptr)
-	{
-		DeleteGO(m_startSE);
-	}
 }
 
 bool Title::Start()
@@ -187,7 +180,7 @@ void Title::HandleInput()
 		m_currentImage = enTitleImage_Dark;
 
 		SoundManager* sound = FindGO<SoundManager>("soundManager");
-		m_startSE = sound->PlayingSE(enStartGame, false);
+		sound->PlayingSE(enStartGame, false);
 		m_startSE2 = sound->PlayingSE(enLightOutSE, false);
 		DeleteGO(m_titleBGM);
 
@@ -227,7 +220,7 @@ void Title::HandleSelection()
 		m_selectedFontIndex--;
 
 		SoundManager* sound = FindGO<SoundManager>("soundManager");
-		m_selectionSE = sound->PlayingSE(enOutGameSelect, false);
+		sound->PlayingSE(enOutGameSelect, false);
 
 		if (m_selectedFontIndex < TitleState::Start)
 		{
@@ -241,7 +234,7 @@ void Title::HandleSelection()
 		m_selectedFontIndex++;
 
 		SoundManager* sound = FindGO<SoundManager>("soundManager");
-		m_selectionSE = sound->PlayingSE(enOutGameSelect, false);
+		sound->PlayingSE(enOutGameSelect, false);
 
 		if (m_selectedFontIndex > TitleState::Exit)
 		{
@@ -253,11 +246,8 @@ void Title::HandleSelection()
 
 void Title::UpdateStartWait()
 {
-	/** SEがまだ再生中なら待つ */
-	if (m_startSE != nullptr && m_startSE->IsPlaying())
-	{
-		return;
-	}
+	m_startWaitTimer += g_gameTime->GetFrameDeltaTime();
+	if (m_startWaitTimer < START_SE_WAIT) { return; }
 
 	/** すでに暗転が始まっていたら何もしない(毎フレーム呼ばれるため) */
 	Fade* fade = FindGO<Fade>("Fade");

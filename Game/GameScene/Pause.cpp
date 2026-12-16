@@ -36,10 +36,6 @@ Pause::Pause()
 
 Pause::~Pause()
 {
-	if (m_selectionSE != nullptr)
-	{
-		DeleteGO(m_selectionSE);
-	}
 }
 
 bool Pause::Start()
@@ -184,7 +180,7 @@ void Pause::HandleSelection()
 		m_selectedFontIndex--;
 		
 		SoundManager* sound = FindGO<SoundManager>("soundManager");
-		m_selectionSE = sound->PlayingSE(enOutGameSelect, false);
+		sound->PlayingSE(enOutGameSelect, false);
 
 		if (m_selectedFontIndex < PauseState::PauseResume)
 		{
@@ -198,7 +194,7 @@ void Pause::HandleSelection()
 		m_selectedFontIndex++;
 
 		SoundManager* sound = FindGO<SoundManager>("soundManager");
-		m_selectionSE = sound->PlayingSE(enOutGameSelect, false);
+		sound->PlayingSE(enOutGameSelect, false);
 
 		if (m_selectedFontIndex > PauseState::PauseExit)
 		{
