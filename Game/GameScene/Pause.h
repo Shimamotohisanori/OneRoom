@@ -60,9 +60,6 @@ private:
 
 	/** 音量調整フォント */
 	FontRender m_volumeFont;
-	
-	/** 選択時のSE */
-	SoundSource* m_selectionSE = nullptr;
 
 	/** ゲームを閉じるフォント */
 	FontRender m_exitFont;

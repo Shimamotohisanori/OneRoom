@@ -43,12 +43,6 @@ private:
 	/** ゲームオーバーBGM */
 	SoundSource* m_gameOverBGM = nullptr;
 
-	/** 選択時のSE */
-	SoundSource* m_selectionSE = nullptr;
-
-	/** リトライ時のSE */
-	SoundSource* m_retrySE = nullptr;
-
 	/** 決定時のSE */
 	SoundSource* m_decideSE = nullptr;
 
@@ -63,6 +57,9 @@ private:
 
 	/** 現在選んでいるフォントのインデックス */
 	int m_selectedFontIndex = enGameOverRetry;
+
+	/** リトライが決定され、SEの再生終了を待っているか */
+	float m_retryWaitTimer = 0.0f;
 
 	/** リトライが決定され、SEの再生終了を待っているか */
 	bool m_isRetrying = false;

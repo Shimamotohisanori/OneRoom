@@ -20,6 +20,9 @@ namespace
 	constexpr float VOLUME_SCALE_MIN = 0.0f;
 	constexpr float VOLUME_SCALE_MAX = 1.0f;
 
+	/** WhiteNoiseSE.wav の長さ(秒) */
+	constexpr float NOISE_LENGTH = 1.0f;
+
 	float Lerp(float a, float b, float t) { return a + (b - a) * t; }
 }
 
@@ -55,10 +58,11 @@ void SANWhiteNoise::Update()
 	SoundManager* sound = FindGO<SoundManager>("soundManager");
 	if (sound == nullptr) { return; }
 
-	/** 鳴り終わった音は片付ける */
-	if (m_noiseSound != nullptr && !m_noiseSound->IsPlaying())
+	/** 1回分の長さだけ鳴らしたら止める */
+	if (m_noiseSound != nullptr)
 	{
-		sound->StopSE(m_noiseSound);
+		m_playTimer += g_gameTime->GetFrameDeltaTime();
+		if (m_playTimer >= NOISE_LENGTH) { sound->StopSE(m_noiseSound); }
 	}
 
 	/** SAN値が0以下(ゲームオーバー)なら、鳴っている音も止めて何も鳴らさない */
@@ -93,7 +97,8 @@ void SANWhiteNoise::Update()
 
 	/** 鳴らす(ループなし) */
 	if (m_noiseSound != nullptr) { sound->StopSE(m_noiseSound); }
-	m_noiseSound = sound->PlayingSE(enWhiteNoiseSE, false);
+	m_noiseSound = sound->PlayingSE(enWhiteNoiseSE, true);
+	m_playTimer = 0.0f;
 	if (m_noiseSound != nullptr)
 	{
 		/** SE音量の設定を土台にして、SANに応じた倍率を掛ける */

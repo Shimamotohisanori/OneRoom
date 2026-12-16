@@ -74,12 +74,6 @@ private:
 	/** タイトルのBGM */
 	SoundSource* m_titleBGM = nullptr;
 
-	/** 選択時のSE */
-	SoundSource* m_selectionSE = nullptr;
-
-	/** ゲーム開始時のSE */
-	SoundSource* m_startSE = nullptr;
-
 	/** ゲーム開始時のSE2個目 */
 	SoundSource* m_startSE2 = nullptr;
 
@@ -106,6 +100,9 @@ private:
 
 	/** 現在の状態を保つ時間(秒) */
 	float m_flickerHoldTime = 0.0f;
+
+	/** ゲームスタートが決定されてからの経過時間 */
+	float m_startWaitTimer = 0.0f;
 
 	/** ゲームスタートが決定され、SEの再生終了を待っているか */
 	bool m_isStarting = false;

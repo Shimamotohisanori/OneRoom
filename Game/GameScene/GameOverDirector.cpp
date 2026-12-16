@@ -337,7 +337,7 @@ void GameOverDirector::ChangeState(EnState next)
 		break;
 
 	case EnState::enState_BehindSound:
-		m_soundManager->PlayingSE(enBehindSE, false);
+		m_soundManager->PlayingSE(enBehindSE, true);
 		break;
 
 	case EnState::enState_TurnBehind:
