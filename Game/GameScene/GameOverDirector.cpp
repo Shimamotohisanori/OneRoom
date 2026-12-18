@@ -108,7 +108,7 @@ namespace
 	constexpr float SCARE_LIGHT_BACK_OFFSET = 10.0f;
 
 	/** スキップに必要なBボタンの長押し時間(秒) */
-	constexpr float SKIP_HOLD_TIME = 5.0f;
+	constexpr float SKIP_HOLD_TIME = 2.5f;
 }
 
 GameOverDirector::GameOverDirector()
