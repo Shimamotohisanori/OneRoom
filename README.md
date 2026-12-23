@@ -329,10 +329,10 @@ flowchart LR
  
 | SAN値 | 文字の色 | 画面の赤み | 心臓の音 |
 | :---: | :---: | :---: | :---: |
-| 100 ～ 61 | 緑 → 白に近づく | なし | なし |
-| 60 ～ 51 | 白に近い緑 | 出始める | 鳴り始める |
-| 50 ～ 1 | 白 → 赤に近づく | 低いほど**濃く・速く脈打つ** | 低いほど**速い鼓動** |
-| 0 | 赤 | 最大 | 最速 → ゲームオーバー |
+| 100 ～ 61 | <span style="color:#1a9a3a">**緑**</span> → <span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span>に近づく | なし | なし |
+| 60 ～ 51 | <span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span>に近い<span style="color:#1a9a3a">**緑**</span> | 出始める | 鳴り始める |
+| 50 ～ 1 | <span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span> → <span style="color:#d93025">**赤**</span>に近づく | 低いほど**濃く・速く脈打つ** | 低いほど**速い鼓動** |
+| 0 | <span style="color:#d93025">**赤**</span> | 最大 | 最速 → ゲームオーバー |
  
 [↑目次に戻る](#toc)  
  
