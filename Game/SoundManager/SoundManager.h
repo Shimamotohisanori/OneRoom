@@ -46,6 +46,10 @@ enum SoundSE
 	enLightOutSE,
 	enTransmissionSE,
 	enCuttingSE,
+	enScratchSE,
+	enKnockSE,
+	enScratchMuffledSE,
+	enKnockMuffledSE,
 	enSENum
 };
 

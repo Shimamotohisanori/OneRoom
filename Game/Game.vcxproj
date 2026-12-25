@@ -247,6 +247,7 @@
     <ClCompile Include="Key\KeyItem\KeyItem.cpp" />
     <ClCompile Include="Key\KeyUI\KeyUI.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="OutSideNoise\OutSideNoise.cpp" />
     <ClCompile Include="SAN\SANCalculation.cpp" />
     <ClCompile Include="SAN\SANRedEffect.cpp" />
     <ClCompile Include="SAN\SANUI.cpp" />
@@ -305,6 +306,7 @@
     <ClInclude Include="Key\KeyGetDirection\KeyGetDirector.h" />
     <ClInclude Include="Key\KeyItem\KeyItem.h" />
     <ClInclude Include="Key\KeyUI\KeyUI.h" />
+    <ClInclude Include="OutSideNoise\OutSideNoise.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="SAN\SANCalculation.h" />
     <ClInclude Include="SAN\SANRedEffect.h" />
