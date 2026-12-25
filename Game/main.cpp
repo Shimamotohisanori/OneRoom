@@ -8,6 +8,7 @@
 #include "SoundManager/SoundManager.h"
 #include "GameScene/Fade.h"
 #include "EffectManager/EffectManager.h"
+#include "OutSideNoise/OutSideNoise.h"
 
 void ReportLiveObjects()
 {
@@ -37,14 +38,17 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 	/** サウンドマネージャーの初期化 */
 	SoundManager* soundManager = NewGO<SoundManager>(0, "soundManager");
 
-	//Titleクラスのオブジェクトを作成。
+	/** Titleクラスのオブジェクトを作成 */
 	NewGO<Title>(0, "title");
 
-	//Fadeクラスのオブジェクトを作成。
+	/** Fadeクラスのオブジェクトを作成 */
 	NewGO<Fade>(1, "Fade");
 
-	//EffectManagerクラスのオブジェクトを作成。
+	/** EffectManagerクラスのオブジェクトを作成 */
 	NewGO<EffectManager>(0, "EffectManager");
+
+	/** 外部の雑音を再生するクラスのオブジェクトを作成 */
+	NewGO<OutsideNoise>(0, "OutsideNoise");
 
 	//////////////////////////////////////
 	// 初期化を行うコードを書くのはここまで！！！

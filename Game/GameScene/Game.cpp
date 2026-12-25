@@ -18,6 +18,7 @@
 #include "Source/Actor/Stage/HandSetRoom/Phone/Phone.h"
 #include "Source/Actor/Stage/HandSetRoom/PhonePaper/PhonePaper.h"
 #include "Fade.h"
+#include "OutSideNoise/OutSideNoise.h"
 namespace
 {
 	/** ゲームクリアになる場所 */
@@ -89,7 +90,10 @@ bool Game::Start()
 
 	/** 電話の紙の取得 */
 	m_phonePaper = FindGO<PhonePaper>("PhonePaper");
-
+	
+	/** 外部の雑音の取得 */
+	m_outsideNoise = FindGO<OutsideNoise>("OutsideNoise");
+	m_outsideNoise->Init(sound);
 	return true;
 }
 
@@ -109,6 +113,9 @@ void Game::Update()
 		return;
 	}
 		GamePause();
+
+		/** 外部の雑音のリスナー位置を設定 */
+		m_outsideNoise->SetListener(m_player->GetPosition(), g_camera3D->GetForward());
 	//g_renderingEngine->DisableRaytracing();
 }
 

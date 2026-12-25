@@ -8,8 +8,5 @@ namespace GameObjectCleaner
 {
 	/** ゲームオブジェクトをすべて削除する */
 	void DeleteAllGameObjects();
-
-	/** ゲームオブジェクトを1段階ずつ削除する(全部消し終わったらtrueを返す) */
-	bool DeleteGameObjectsStep(int step);
 }
 

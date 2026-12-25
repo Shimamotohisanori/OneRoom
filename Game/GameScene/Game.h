@@ -19,6 +19,7 @@ class Paper;
 class Phone;
 class PhonePaper;
 class GameOverDirector;
+class OutsideNoise;
 class Game : public IGameObject
 {
 public:
@@ -85,6 +86,9 @@ private:
 
 	/** ゲームオーバー演出 */
 	GameOverDirector* m_gameOverDirector = nullptr;
+
+	/** 外部の雑音 */
+	OutsideNoise* m_outsideNoise = nullptr;
 
 	/** ゲームが開始できる状態か */
 	bool m_isReady = false;

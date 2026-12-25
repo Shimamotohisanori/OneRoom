@@ -56,7 +56,11 @@ namespace
 		"LightFlashingSE_LitleDark",
 		"LightOutSE",
 		"TransmissionSE",
-		"CuttingSE"
+		"CuttingSE",
+		"ScratchSE",
+		"KnockSE",
+		"ScratchMuffledSE",
+		"KnockMuffledSE"
 	};
 }
 

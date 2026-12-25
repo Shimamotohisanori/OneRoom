@@ -115,6 +115,9 @@
     <Filter Include="GaugeSpriteRender">
       <UniqueIdentifier>{8abde431-1705-493a-a033-f8b6f1d2e9d3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="OutSideNoise">
+      <UniqueIdentifier>{58982342-9e1a-4d79-989c-10d5b2b5a952}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -271,6 +274,9 @@
     </ClCompile>
     <ClCompile Include="GaugeSpriteRender\GaugeSpriteRender.cpp">
       <Filter>GaugeSpriteRender</Filter>
+    </ClCompile>
+    <ClCompile Include="OutSideNoise\OutSideNoise.cpp">
+      <Filter>OutSideNoise</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -429,6 +435,9 @@
       <Filter>GaugeSpriteRender</Filter>
     </ClInclude>
     <ClInclude Include="resource.h" />
+    <ClInclude Include="OutSideNoise\OutSideNoise.h">
+      <Filter>OutSideNoise</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Resource.rc" />

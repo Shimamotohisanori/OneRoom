@@ -26,6 +26,7 @@
 #include "Key/KeyItem/KeyItem.h"
 #include "SAN/SANWhiteNoise.h"
 #include "Hint/Hint.h"
+#include "OutSideNoise/OutSideNoise.h"
 
 void GameObjectCleaner::DeleteAllGameObjects()
 {
@@ -87,38 +88,7 @@ void GameObjectCleaner::DeleteAllGameObjects()
 
 	/** ヒントを削除 */
 	DeleteGO(FindGO<Hint>("Hint"));
-}
 
-bool GameObjectCleaner::DeleteGameObjectsStep(int step)
-{
-	switch (step)
-	{
-	case 0:  DeleteGO(FindGO<MainStage>("MainStage")); break;
-	case 1:  DeleteGO(FindGO<Player>("Player")); break;
-	case 2:  DeleteGO(FindGO<GameCamera>("GameCamera")); break;
-	case 3:  DeleteGO(FindGO<SkyCube>("SkyCube")); break;
-	case 4:  DeleteGO(FindGO<SANUI>("SanUI")); break;
-	case 5:  DeleteGO(FindGO<Plate>("Plate")); break;
-	case 6:  DeleteGO(FindGO<DanBall>("DanBall")); break;
-	case 7:  DeleteGO(FindGO<IntroductionUI>("IntroductionUI")); break;
-	case 8:  DeleteGO(FindGO<Key>("Key")); break;
-	case 9:  DeleteGO(FindGO<KeyUI>("KeyUI")); break;
-	case 10: DeleteGO(FindGO<SANCalculation>("SANCalculation")); break;
-	case 11: DeleteGO(FindGO<Paper>("Paper")); break;
-	case 12: DeleteGO(FindGO<KeyPad>("KeyPad")); break;
-	case 13:
-		QueryGOs<Phone>("Phone", [](Phone* phone) -> bool
-			{
-				DeleteGO(phone);
-				return true;
-			});
-		break;
-	case 14: DeleteGO(FindGO<PhonePaper>("PhonePaper")); break;
-	case 15: DeleteGO(FindGO<PlateRoomDoor>("PlateRoomDoor")); break;
-	case 16: DeleteGO(FindGO<DarkRoomDoor>("DarkRoomDoor")); break;
-	case 17: DeleteGO(FindGO<HandSetRoomDoor>("HandSetRoomDoor")); break;
-	case 18: DeleteGO(FindGO<GoalDoor>("GoalDoor")); break;
-	default: return true;
-	}
-	return false;
+	/** 外部の雑音を削除 */
+	DeleteGO(FindGO<OutsideNoise>("OutsideNoise"));
 }
