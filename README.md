@@ -292,14 +292,7 @@ SAN値は次のルールで増減します。
 <img width="500" height="300" alt="GameOveerSkip_2" src="https://github.com/user-attachments/assets/cdf1334a-94c3-4e31-961a-d6acfb1abd9b" />
  
 ### スキップの流れ
-```mermaid
-flowchart LR
-    A["ゲームオーバー演出 開始"] --> B{"Bボタンを<br/>押している？"}
-    B -- "押している" --> C["緑のゲージが溜まる<br/>(2.5秒で満タン)"]
-    B -- "離した" --> D["ゲージが0に戻る<br/>演出はそのまま続く"]
-    C -- "2.5秒押し続けた" --> E["演出をスキップ<br/>→ ゲームオーバー画面へ"]
-    D --> B
-```
+<img width="900" alt="スキップの流れ" src="images/flow_skip.png" />
  
 [↑目次に戻る](#toc)  
  
@@ -318,14 +311,7 @@ flowchart LR
 <img width="500" height="300" alt="SAN_Green" src="https://github.com/user-attachments/assets/fbc25785-27c7-4c09-a75d-827f2a5042c1" /> <img width="500" height="300" alt="SAN_White" src="https://github.com/user-attachments/assets/d9ebc8cf-b173-4a16-ac55-2dabaffe748d" /> <img width="500" height="300" alt="SAN_Red" src="https://github.com/user-attachments/assets/4c7064b0-0e96-435c-a6f1-22eeef5709e2" />
  
 ### SAN値と演出の対応
-```mermaid
-flowchart LR
-    S100["SAN 100<br/>文字：緑"] --> S60["SAN 60<br/>文字：薄い緑"] --> S50["SAN 50<br/>文字：白"] --> S0["SAN 0<br/>文字：赤"]
-    style S100 fill:#2ecc40,color:#000
-    style S60 fill:#9be7a0,color:#000
-    style S50 fill:#ffffff,color:#000
-    style S0 fill:#ff3333,color:#fff
-```
+<img width="695" alt="SAN値と文字色の対応" src="images/flow_san_color.png" />
  
 | SAN値 | 文字の色 | 画面の赤み | 心臓の音 |
 | :---: | :---: | :---: | :---: |
@@ -346,17 +332,10 @@ Effekseerで作ったチェックマークのエフェクトを、プレイヤ�
 >**どう改善されたか**  
 壁越しにエフェクトが透けて見える違和感が無くなり、**近づくと自然に気づける誘導**になりました。
  
-<img width="500" height="500" alt="CanActionEffect" src="https://github.com/user-attachments/assets/235fbcc8-da99-4b9b-8282-e2cc92631c02" />
- 
+<img width="500" height="300" alt="Effect" src="https://github.com/user-attachments/assets/c1c25afb-261c-49e4-b117-8ab9ad511c8f" />
+
 ### エフェクトを表示するかどうかの判定(毎フレーム)
-```mermaid
-flowchart LR
-    A["プレイヤーとオブジェクトの<br/>距離を測る"] --> B{"一定距離<br/>以内？"}
-    B -- "いいえ" --> H["表示しない"]
-    B -- "はい" --> C{"カメラからオブジェクトへ<br/>レイを飛ばす<br/>途中に壁がある？"}
-    C -- "ある" --> H
-    C -- "ない" --> S["エフェクトを表示"]
-```
+<img width="900" alt="エフェクト表示の判定" src="images/flow_effect.png" />
  
 [↑目次に戻る](#toc)  
  
@@ -428,22 +407,10 @@ flowchart LR
 > <img width="500" height="300" alt="Light_Flash_2" src="https://github.com/user-attachments/assets/3141a563-8a97-4f1a-96ac-e1b00cf9b5ce" />
  
 ### 点滅の仕組み(ステートマシン)
-```mermaid
-stateDiagram-v2
-    direction LR
-    Stable: 安定して点灯<br/>(1.5～6秒 ランダム)
-    Burst: チカチカ<br/>(3～8回 ランダム)
-    Stable --> Burst: 時間切れ
-    Burst --> Burst: 点灯⇔消灯を反転<br/>明るさ・時間は毎回ランダム
-    Burst --> Stable: 回数を使い切った
-```
+<img width="796" alt="点滅の仕組み" src="images/state_light.png" />
  
 ### 光とモデルの点滅を同期させる仕組み
-```mermaid
-flowchart LR
-    I["明るさの値<br/>(0.0 ～ 1.0)<br/>※1つだけ持つ"] --> L["スポットライト<br/>床や壁を照らす光"]
-    I -- "2乗して暗い瞬間を強調" --> E["発光シェーダー<br/>蛍光灯モデル自体の光"]
-```
+<img width="620" alt="光とモデルの点滅の同期" src="images/flow_light_sync.png" />
  
 >明るさの値を1つだけ持ち、それを**光とモデルの両方に渡す**ことで、ズレずに同時に点滅します。  
 >C++とシェーダーの間でデータを受け渡すため、定数バッファの並びと**16バイト境界**を両方で合わせています。
@@ -552,18 +519,7 @@ m_lightDirection.Normalize();
 <img width="500" height="300" alt="SAN" src="https://github.com/user-attachments/assets/c3bd63e2-f44e-40b0-8b93-1eaf9881f6a6" />
  
 ### 明るさを計算する流れ
-```mermaid
-flowchart LR
-    subgraph 登録
-        L1["ライトA"] & L2["ライトB"] & L3["ライトC"] -- "生成時に自動登録" --> V[("全ライトの<br/>リスト")]
-    end
-    V --> C["プレイヤー位置での<br/>明るさを1つずつ計算"]
-    C --> S["合計した明るさ"]
-    S --> J{"明るさは？"}
-    J -- "明るい" --> R["SAN値 回復"]
-    J -- "中間" --> N["変化なし"]
-    J -- "暗い" --> T["3秒経ったら<br/>SAN値 減少"]
-```
+<img width="900" alt="明るさを計算する流れ" src="images/flow_brightness.png" />
  
 >1つのライトの明るさは、距離・角度による減衰を組み合わせていて図だけでは伝わりにくいため、要点の行だけプログラムも載せています。
  
@@ -604,13 +560,7 @@ for (const LightObject* light : s_lights) {
 ><img width="500" height="300" alt="GameOver_FirstScene" src="https://github.com/user-attachments/assets/dc5ba41b-0df1-4993-b53d-9530ed53852a" />
  
 ### カメラを動かす入口を1つにまとめた設計
-```mermaid
-flowchart LR
-    P["プレイヤーの操作<br/>(右スティック)"] -- "通常時" --> G["GameCamera"]
-    K["鍵取得演出<br/>KeyGetDirector"] -- "演出中だけ<br/>SetDirectionView()" --> G
-    O["ゲームオーバー演出<br/>GameOverDirector"] -- "演出中だけ<br/>SetDirectionView()" --> G
-    G --> C["実際のカメラ"]
-```
+<img width="776" alt="カメラを動かす入口の設計" src="images/flow_camera_entry.png" />
 >演出中は通常の操作を受け付けず、演出が終わったら `EndDirection()` で操作を戻します。  
 >カメラを直接動かすのは GameCamera だけなので、**取り合いが起きません**。
  
@@ -624,29 +574,10 @@ void EndDirection() { m_isDirection = false; }
 ```
  
 ### 鍵取得演出のカメラの動き
-```mermaid
-flowchart LR
-    A["謎を解く"] --> B["鍵の場所へ移動<br/>(最初と最後はゆっくり)"] --> C["鍵を映して止まる<br/>鍵が出現・SE"] --> D["元の視点へ戻る<br/>(最初と最後はゆっくり)"] --> E["操作を戻す"]
-```
+<img width="900" alt="鍵取得演出のカメラの動き" src="images/flow_key_camera.png" />
  
 ### ゲームオーバー演出の流れ(ステートマシン)
-```mermaid
-flowchart TB
-    subgraph S1["① 導入"]
-        direction LR
-        A["暗転"] --> B["初期位置へ戻す"] --> C["明転"] --> D["暗闇で待つ"]
-    end
-    subgraph S2["② 緊張を高める"]
-        direction LR
-        E["懐中電灯を点けて<br/>見回す"] --> F["背後で物音"] --> G["ゆっくり振り返る"] --> H["何もいない…"] --> I["前を向く"]
-    end
-    subgraph S3["③ 脅かし"]
-        direction LR
-        J["静寂"] --> K["脅かし"] --> L["ブラックアウト"] --> M["終了"]
-    end
-    S1 --> S2 --> S3
-    X(["どの状態でも<br/>Bボタン2.5秒長押し"]) -. "スキップしてブラックアウトへ" .-> L
-```
+<img width="900" alt="ゲームオーバー演出の流れ" src="images/flow_gameover.png" />
 >状態ごとに待ち時間を定数で持っているので、「振り返るまでの間をもう0.5秒長く」といった調整は**数字を1つ変えるだけ**で済みます。
  
 [↑目次に戻る](#toc)
