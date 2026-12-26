@@ -335,7 +335,7 @@ Effekseerで作ったチェックマークのエフェクトを、プレイヤ�
 <img width="500" height="300" alt="Effect" src="https://github.com/user-attachments/assets/c1c25afb-261c-49e4-b117-8ab9ad511c8f" />
 
 ### エフェクトを表示するかどうかの判定(毎フレーム)
-<img width="900" alt="エフェクト表示の判定" src="images/flow_effect.png" />
+<img width="800" height="300" alt="flow_effect" src="https://github.com/user-attachments/assets/f3913417-51c2-4a89-97d5-59d4d967b293" />
  
 [↑目次に戻る](#toc)  
  
