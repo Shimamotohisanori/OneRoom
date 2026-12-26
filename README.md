@@ -558,7 +558,7 @@ for (const LightObject* light : s_lights) {
 ><img width="500" height="300" alt="GameOver_FirstScene" src="https://github.com/user-attachments/assets/dc5ba41b-0df1-4993-b53d-9530ed53852a" />
  
 ### カメラを動かす入口を1つにまとめた設計
-<img width="776" alt="カメラを動かす入口の設計" src="images/flow_camera_entry.png" />
+<img width="800" height="350" alt="flow_camera_entry" src="https://github.com/user-attachments/assets/338eca1b-172b-4e1f-b97c-fc8ea637fc05" />
 >演出中は通常の操作を受け付けず、演出が終わったら `EndDirection()` で操作を戻します。  
 >カメラを直接動かすのは GameCamera だけなので、**取り合いが起きません**。
  
@@ -572,7 +572,7 @@ void EndDirection() { m_isDirection = false; }
 ```
  
 ### 鍵取得演出のカメラの動き
-<img width="900" alt="鍵取得演出のカメラの動き" src="images/flow_key_camera.png" />
+<img width="1000" height="100" alt="flow_key_camera" src="https://github.com/user-attachments/assets/8043b6ae-c37e-492a-8efe-a7ac863d62f4" />
  
 ### ゲームオーバー演出の流れ(ステートマシン)
 <img width="800" height="350" alt="flow_gameover" src="https://github.com/user-attachments/assets/ce61bce5-8b5d-4556-80a8-d876af8db0fe" />
