@@ -289,8 +289,8 @@ SAN値は次のルールで増減します。
 >**どう改善されたか**  
 長押し式にしたことで**誤ってスキップしてしまうことが無く**、初めての人は演出を最後まで楽しめ、2回目以降の人や怖がりな人はすぐにリトライできるようになりました。
  
-<img width="500" height="300" alt="GameOveerSkip_2" src="https://github.com/user-attachments/assets/cdf1334a-94c3-4e31-961a-d6acfb1abd9b" />
- 
+<img width="500" height="300" alt="flow_skip" src="https://github.com/user-attachments/assets/284b2740-d2dd-458e-b1c8-a64d50d139d6" />
+
 ### スキップの流れ
 <img width="900" alt="スキップの流れ" src="images/flow_skip.png" />
  
