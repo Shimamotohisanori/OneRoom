@@ -292,7 +292,7 @@ SAN値は次のルールで増減します。
 <img width="500" height="300" alt="GameOveerSkip_2" src="https://github.com/user-attachments/assets/35dc76a7-1106-451a-8391-27589aa097f6" />
 
 ### スキップの流れ
-<img width="750" height="225" alt="flow_skip" src="https://github.com/user-attachments/assets/51aec577-9c01-4b14-90d2-688990a1e68a" />
+<img width="800" height="150" alt="flow_skip" src="https://github.com/user-attachments/assets/b87be139-f9ed-45d3-803d-b016c28e3d13" />
 
 [↑目次に戻る](#toc)  
  
@@ -311,12 +311,12 @@ SAN値は次のルールで増減します。
 <img width="500" height="300" alt="SAN_Green" src="https://github.com/user-attachments/assets/fbc25785-27c7-4c09-a75d-827f2a5042c1" /> <img width="500" height="300" alt="SAN_White" src="https://github.com/user-attachments/assets/d9ebc8cf-b173-4a16-ac55-2dabaffe748d" /> <img width="500" height="300" alt="SAN_Red" src="https://github.com/user-attachments/assets/4c7064b0-0e96-435c-a6f1-22eeef5709e2" />
  
 ### SAN値と演出の対応
-<img width="900" height="100" alt="flow_san_color" src="https://github.com/user-attachments/assets/120eb574-04ca-493f-a716-b87ab9e35d7d" />
+<img width="695" alt="SAN値と文字色の対応" src="images/flow_san_color.png" />
  
 | SAN値 | 文字の色 | 画面の赤み | 心臓の音 |
 | :---: | :---: | :---: | :---: |
-| 100 ～ 71 | <span style="color:#1a9a3a">**緑**</span> → <span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span>に近づく | なし | なし |
-| 70 ～ 51 | <span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span>に近い<span style="color:#1a9a3a">**緑**</span> | 出始める | 鳴り始める |
+| 100 ～ 61 | <span style="color:#1a9a3a">**緑**</span> → <span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span>に近づく | なし | なし |
+| 60 ～ 51 | <span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span>に近い<span style="color:#1a9a3a">**緑**</span> | 出始める | 鳴り始める |
 | 50 ～ 1 | <span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span> → <span style="color:#d93025">**赤**</span>に近づく | 低いほど**濃く・速く脈打つ** | 低いほど**速い鼓動** |
 | 0 | <span style="color:#d93025">**赤**</span> | 最大 | 最速 → ゲームオーバー |
  
