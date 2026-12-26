@@ -237,7 +237,7 @@ VolumeAdjustment.cpp / .h
 [↑目次に戻る](#toc)  
  
 # 操作説明
-><img width="500" height="100" alt="操作説明" src="https://github.com/user-attachments/assets/f953850b-7888-4506-b327-7b26c713ae11" />
+><img width="500" height="300" alt="操作説明" src="https://github.com/user-attachments/assets/f953850b-7888-4506-b327-7b26c713ae11" />
  
 [↑目次に戻る](#toc)  
  
@@ -292,7 +292,7 @@ SAN値は次のルールで増減します。
 <img width="500" height="300" alt="GameOveerSkip_2" src="https://github.com/user-attachments/assets/35dc76a7-1106-451a-8391-27589aa097f6" />
 
 ### スキップの流れ
-<img width="800" height="500" alt="flow_skip" src="https://github.com/user-attachments/assets/b87be139-f9ed-45d3-803d-b016c28e3d13" />
+<img width="800" height="150" alt="flow_skip" src="https://github.com/user-attachments/assets/b87be139-f9ed-45d3-803d-b016c28e3d13" />
 
 [↑目次に戻る](#toc)  
  
