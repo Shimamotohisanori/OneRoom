@@ -292,7 +292,7 @@ SAN値は次のルールで増減します。
 <img width="500" height="300" alt="GameOveerSkip_2" src="https://github.com/user-attachments/assets/35dc76a7-1106-451a-8391-27589aa097f6" />
 
 ### スキップの流れ
-<img width="700" height="325" alt="flow_skip" src="https://github.com/user-attachments/assets/51aec577-9c01-4b14-90d2-688990a1e68a" />
+<img width="700" height="225" alt="flow_skip" src="https://github.com/user-attachments/assets/51aec577-9c01-4b14-90d2-688990a1e68a" />
 
 [↑目次に戻る](#toc)  
  
