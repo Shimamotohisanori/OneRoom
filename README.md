@@ -1,5 +1,3 @@
-<img width="1362" height="402" alt="flow_brightness" src="https://github.com/user-attachments/assets/eef3fa07-432c-4e12-b9f1-e0892ce68382" /><link rel="stylesheet" href="style.css">
- 
 # OneRoom
  
 <img width="500" height="300" alt="Title_本番用" src="https://github.com/user-attachments/assets/3f16de00-f7d1-4ea8-836d-fea4c7532baf" />
