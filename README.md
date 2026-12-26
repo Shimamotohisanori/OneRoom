@@ -410,7 +410,7 @@ Effekseerで作ったチェックマークのエフェクトを、プレイヤ�
 <img width="800" height="150" alt="state_light" src="https://github.com/user-attachments/assets/5e6a9cdb-c959-427d-809c-d287f32b1d08" />
  
 ### 光とモデルの点滅を同期させる仕組み
-<img width="620" alt="光とモデルの点滅の同期" src="images/flow_light_sync.png" />
+<img width="500" height="275" alt="flow_light_sync" src="https://github.com/user-attachments/assets/f3d5d4ff-2566-467b-ae67-7cb3bd8fdd06" />
  
 >明るさの値を1つだけ持ち、それを**光とモデルの両方に渡す**ことで、ズレずに同時に点滅します。  
 >C++とシェーダーの間でデータを受け渡すため、定数バッファの並びと**16バイト境界**を両方で合わせています。
