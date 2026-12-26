@@ -289,7 +289,7 @@ SAN値は次のルールで増減します。
 >**どう改善されたか**  
 長押し式にしたことで**誤ってスキップしてしまうことが無く**、初めての人は演出を最後まで楽しめ、2回目以降の人や怖がりな人はすぐにリトライできるようになりました。
  
-<img width="500" height="300" alt="flow_skip" src="https://github.com/user-attachments/assets/284b2740-d2dd-458e-b1c8-a64d50d139d6" />
+<img width="800" height="500" alt="flow_skip" src="https://github.com/user-attachments/assets/150c7c39-c8ff-4a7b-8352-6bd22d715c88" />
 
 ### スキップの流れ
 <img width="900" alt="スキップの流れ" src="images/flow_skip.png" />
