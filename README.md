@@ -517,7 +517,7 @@ m_lightDirection.Normalize();
 <img width="500" height="300" alt="SAN" src="https://github.com/user-attachments/assets/c3bd63e2-f44e-40b0-8b93-1eaf9881f6a6" />
  
 ### 明るさを計算する流れ
-<img width="1000" height="400" alt="flow_brightness" src="https://github.com/user-attachments/assets/7f292b6d-acfe-4264-b0a9-f89e23c37e92" />
+<img width="1000" height="450" alt="flow_brightness" src="https://github.com/user-attachments/assets/7f292b6d-acfe-4264-b0a9-f89e23c37e92" />
  
 >1つのライトの明るさは、距離・角度による減衰を組み合わせていて図だけでは伝わりにくいため、要点の行だけプログラムも載せています。
  
