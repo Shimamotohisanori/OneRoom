@@ -407,7 +407,7 @@ Effekseerで作ったチェックマークのエフェクトを、プレイヤ�
 > <img width="500" height="300" alt="Light_Flash_2" src="https://github.com/user-attachments/assets/3141a563-8a97-4f1a-96ac-e1b00cf9b5ce" />
  
 ### 点滅の仕組み(ステートマシン)
-<img width="796" alt="点滅の仕組み" src="images/state_light.png" />
+<img width="800" height="150" alt="state_light" src="https://github.com/user-attachments/assets/5e6a9cdb-c959-427d-809c-d287f32b1d08" />
  
 ### 光とモデルの点滅を同期させる仕組み
 <img width="620" alt="光とモデルの点滅の同期" src="images/flow_light_sync.png" />
