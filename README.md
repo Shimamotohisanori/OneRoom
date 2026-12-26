@@ -352,7 +352,7 @@ Effekseerで作ったチェックマークのエフェクトを、プレイヤ�
 >**どう改善されたか**  
 答えを教えないので**自分で解けた**という達成感を残しつつ、詰まってしまうことを減らせました。
  
-<img width="700" height="150" alt="Hint_Plate" src="https://github.com/user-attachments/assets/007842e0-d8d7-4ca7-955e-3e2823dd3ae4" />  
+<img width="700" height="150" alt="Hint_Plate" src="https://github.com/user-attachments/assets/1826efb9-10a7-4848-bf85-6633c827e777" />
 <img width="700" height="150" alt="Hint_Drak" src="https://github.com/user-attachments/assets/7fffa005-c0df-4483-9495-95fe4d290506" />  
 <img width="700" height="150" alt="Hint_Phone" src="https://github.com/user-attachments/assets/9d88b637-f75b-4d58-9d3f-6953b816f400" />  
  
