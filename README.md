@@ -292,8 +292,8 @@ SAN値は次のルールで増減します。
 <img width="500" height="300" alt="GameOveerSkip_2" src="https://github.com/user-attachments/assets/35dc76a7-1106-451a-8391-27589aa097f6" />
 
 ### スキップの流れ
-<img width="800" height="350" alt="flow_skip" src="https://github.com/user-attachments/assets/150c7c39-c8ff-4a7b-8352-6bd22d715c88" />
- 
+<img width="800" height="50" alt="flow_skip" src="https://github.com/user-attachments/assets/b87be139-f9ed-45d3-803d-b016c28e3d13" />
+
 [↑目次に戻る](#toc)  
  
 ### ②SAN値によって文字色・画面の色が変わるようにした
@@ -577,7 +577,7 @@ void EndDirection() { m_isDirection = false; }
 <img width="900" alt="鍵取得演出のカメラの動き" src="images/flow_key_camera.png" />
  
 ### ゲームオーバー演出の流れ(ステートマシン)
-<img width="900" alt="ゲームオーバー演出の流れ" src="images/flow_gameover.png" />
+<img width="800" height="350" alt="flow_gameover" src="https://github.com/user-attachments/assets/ce61bce5-8b5d-4556-80a8-d876af8db0fe" />
 >状態ごとに待ち時間を定数で持っているので、「振り返るまでの間をもう0.5秒長く」といった調整は**数字を1つ変えるだけ**で済みます。
  
 [↑目次に戻る](#toc)
