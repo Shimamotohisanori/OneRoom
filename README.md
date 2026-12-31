@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="style.css">
+
 # OneRoom
  
 <img width="500" height="300" alt="Title_本番用" src="https://github.com/user-attachments/assets/3f16de00-f7d1-4ea8-836d-fea4c7532baf" />
