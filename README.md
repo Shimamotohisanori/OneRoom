@@ -309,7 +309,7 @@ SAN値は次のルールで増減します。
 <img width="500" height="300" alt="SAN_Green" src="https://github.com/user-attachments/assets/fbc25785-27c7-4c09-a75d-827f2a5042c1" /> <img width="500" height="300" alt="SAN_White" src="https://github.com/user-attachments/assets/d9ebc8cf-b173-4a16-ac55-2dabaffe748d" /> <img width="500" height="300" alt="SAN_Red" src="https://github.com/user-attachments/assets/4c7064b0-0e96-435c-a6f1-22eeef5709e2" />
  
 ### SAN値と演出の対応
-<img width="695" alt="SAN値と文字色の対応" src="images/flow_san_color.png" />
+<img width="900" height="100" alt="flow_san_color" src="https://github.com/user-attachments/assets/70e0fbbb-5aff-456c-b1e2-2aa53513e9ee" />
  
 | SAN値 | 文字の色 | 画面の赤み | 心臓の音 |
 | :---: | :---: | :---: | :---: |
