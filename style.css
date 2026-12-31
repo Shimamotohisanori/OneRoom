@@ -1,0 +1,106 @@
+/* 明朝体の読み込み(@import は必ずファイルの一番上に書く) */
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&display=swap");
+
+/* ===== ページ全体：幅・余白・文字・背景 ===== */
+body {
+  max-width: 960px;                /* 本文の横幅の上限 */
+  margin: 0 auto;                  /* 中央に寄せる */
+  padding: 24px 16px 80px;         /* 内側の余白(上 左右 下) */
+  font-family: "Shippori Mincho", "Yu Mincho", serif;
+  line-height: 1.8;                /* 行の間隔 */
+  color: #cfc9c0;                  /* 文字の色 */
+  background: #08080a;             /* 背景の色(暗闇) */
+}
+.markdown-body { color: #cfc9c0; font-family: inherit; }
+
+/* ===== 画面の端を暗くする(懐中電灯で照らしている感じ) ===== */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;                        /* 画面全体を覆う */
+  pointer-events: none;            /* クリックの邪魔をしない */
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, .6) 100%);
+}
+
+/* ===== 見出し ===== */
+h1, h2, h3, .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  line-height: 1.4;
+  color: #eee6da;
+  font-weight: 800;
+}
+/* 大見出し：赤くにじむ文字 + 切れかけのライトのような点滅 */
+h1, .markdown-body h1 {
+  color: #e0262c;
+  letter-spacing: .1em;
+  text-shadow: 0 0 12px rgba(224, 38, 44, .7);
+  border-bottom: 3px solid #5c0b0f;
+  padding-bottom: 8px;
+  animation: flicker 6s infinite;
+}
+/* 中見出し：左に血のような赤い線 */
+h2, .markdown-body h2 { border-left: 6px solid #8b0f14; border-bottom: none; padding-left: 10px; }
+/* 小見出し：下に暗い赤の線 */
+h3, .markdown-body h3 { border-bottom: 1px solid #5c0b0f; padding-bottom: 4px; margin-top: 2.5em; }
+
+/* 点滅の動き(%は6秒間の中のタイミング、opacityは濃さ) */
+@keyframes flicker {
+  0%, 90%, 94%, 100% { opacity: 1; }
+  92% { opacity: .35; }
+  96% { opacity: .6; }
+}
+/* 「動きを減らす」設定の人には点滅させない */
+@media (prefers-reduced-motion: reduce) {
+  h1, .markdown-body h1 { animation: none; }
+}
+
+/* ===== リンク(マウスを乗せると赤く光る) ===== */
+a, .markdown-body a { color: #e8b45a; }
+a:hover, .markdown-body a:hover { color: #ff4a4f; text-shadow: 0 0 8px #ff4a4f; }
+
+/* ===== 画像・GIF・動画：はみ出さない + 枠 ===== */
+img, video, .markdown-body img {
+  max-width: 100%;
+  height: auto;
+  background: transparent;
+  border: 1px solid #3a1416;
+  box-shadow: 0 0 20px rgba(139, 15, 20, .35);
+}
+
+/* ===== 引用(理由／どうやって／どう改善されたか) ===== */
+blockquote, .markdown-body blockquote {
+  margin: 12px 0;
+  padding: 8px 16px;
+  color: #cfc9c0;
+  background: #141013;
+  border-left: 4px solid #8b0f14;
+}
+
+/* ===== 表 ===== */
+table, .markdown-body table { border-collapse: collapse; margin: 12px 0; }
+th, td, .markdown-body table th, .markdown-body table td { border: 1px solid #4a2023; padding: 6px 12px; }
+th, .markdown-body table th { background: #2a0e11; }
+.markdown-body table tr, .markdown-body table tr:nth-child(2n) { background: #100d10; }
+/* 表の中の色指定の文字を読みやすくする */
+td span { text-shadow: 0 0 2px #000; }
+
+/* ===== コード ===== */
+pre, .markdown-body pre, .markdown-body .highlight pre {
+  background: #121214;
+  color: #e6e1d3;
+  padding: 12px 16px;
+  border: 1px solid #2c2c31;
+  border-radius: 6px;
+  overflow-x: auto;                /* 長い行は横スクロール */
+}
+code, .markdown-body code { font-family: Consolas, monospace; background: #1c1a1d; }
+.markdown-body pre code, .markdown-body .highlight span { color: #e6e1d3; background: transparent; }
+
+/* ===== 折りたたみ(担当ソースコード) ===== */
+details {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid #3a1416;
+  border-radius: 6px;
+  background: #0f0c0e;
+}
+summary { cursor: pointer; font-weight: bold; color: #e8b45a; }   /* クリックする見出し部分 */
