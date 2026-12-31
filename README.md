@@ -461,17 +461,8 @@ float3 color = albedo.rgb * (g_baseBrightness + g_emissiveColor * mask);
 <img width="500" height="300" alt="FLashLight" src="https://github.com/user-attachments/assets/3e3c2904-d838-41ca-b30d-614e4988e755" />
  
 ### 光を画面中央に集める仕組み(上から見た図)
-```
-                    ● 注視点(追従した前方向の400先)
-                   ╱│
-                  ╱ │
-           光の向き  │ カメラの正面
-                ╱   │
-               ╱    │
-    懐中電灯 ■      │
-    (右手の位置)     │
-                    ◎ カメラ(プレイヤーの目)
-```
+<img width="1200" height="700" alt="flashlight_aim" src="https://github.com/user-attachments/assets/801c88a1-4292-4c31-ab40-2b3f840a3ce2" />
+
 >光をそのまま「カメラの正面と同じ向き」に出すと、右手の位置からまっすぐ進むので**画面の右側**を照らしてしまいます。  
 >そこで、光の向きを**懐中電灯の先端 → 注視点**にすることで、画面の中央を照らすようにしました。
  
