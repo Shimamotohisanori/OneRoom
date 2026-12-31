@@ -235,7 +235,7 @@ VolumeAdjustment.cpp / .h
 [↑目次に戻る](#toc)  
  
 # 操作説明
-><img width="500" height="300" alt="操作説明" src="https://github.com/user-attachments/assets/f953850b-7888-4506-b327-7b26c713ae11" />
+<img width="800" height="500" alt="操作説明" src="https://github.com/user-attachments/assets/2b0f891e-a96d-4e8f-87a0-80491601738e" />
  
 [↑目次に戻る](#toc)  
  
